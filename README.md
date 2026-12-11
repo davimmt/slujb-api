@@ -114,7 +114,7 @@ Um hino (tropário ou kondákion) tem a forma (exemplo abreviado, `versos` tem m
 - `tom`: inteiro de 1 a 8.
 - `versos`: lista de blocos. Cada bloco é um trecho separado por `//` no texto original; cada linha dentro dele é separada por `/`.
 
-Ids que não existem devolvem 404 (página padrão do GitHub Pages).
+Ids que não existem devolvem 404 com corpo JSON `{"erro": 404, "mensagem": "Não encontrado"}` (o build gera o `404.html` do Pages com esse JSON).
 
 ## Comandos
 

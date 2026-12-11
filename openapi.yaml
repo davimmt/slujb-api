@@ -11,7 +11,7 @@ info:
 
     Não há processamento no servidor. Cada URL corresponde a um arquivo JSON
     gerado a partir de `data/*.yaml` pelo script de build e publicado pelo
-    GitHub Pages. Cada resposta 404 é a página padrão do GitHub Pages.
+    GitHub Pages. Cada resposta 404 tem corpo JSON `{"erro": 404, "mensagem": "Não encontrado"}`.
 servers:
   - url: https://davimmt.github.io/slujb-api/api/v1
     description: GitHub Pages
@@ -247,7 +247,7 @@ components:
 
   responses:
     NaoEncontrado:
-      description: Nenhum item com esse id ou tom (404 padrão do GitHub Pages).
+      description: 'Nenhum item com esse id ou tom. Status 404 com corpo JSON `{"erro": 404, "mensagem": "Não encontrado"}`.'
 
   schemas:
     Hino:

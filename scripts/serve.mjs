@@ -25,7 +25,9 @@ createServer(async (req, res) => {
     const body = await readFile(file);
     return send(res, 200, TIPOS[path.extname(file)] ?? 'application/octet-stream', body);
   } catch {
-    return send(res, 404, 'text/html; charset=utf-8', '<h1>404</h1>');
+    // Como o Pages: qualquer caminho inexistente serve 404.html, com status 404.
+    const pagina404 = await readFile(path.join(ROOT, '404.html')).catch(() => '<h1>404</h1>');
+    return send(res, 404, 'text/html; charset=utf-8', pagina404);
   }
 }).listen(PORT, () => console.log(`servindo ${ROOT} em http://localhost:${PORT}`));
 

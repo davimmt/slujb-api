@@ -83,16 +83,14 @@ const homeOk = home.status === 200 && homeHtml.includes('<title>slujb-api</title
 if (!homeOk) falhas++;
 console.log(`${homeOk ? 'OK  ' : 'FAIL'} ${home.status} / (página inicial)`);
 
-const naoExiste = await fetch(BASE + '/api/v1/troparios/nao-existe.json');
-const passou404 = naoExiste.status === 404;
-if (!passou404) falhas++;
-console.log(`${passou404 ? 'OK  ' : 'FAIL'} ${naoExiste.status} /api/v1/troparios/nao-existe.json (esperado 404)`);
-
-// Busca: prefixo com menos de 3 letras não é gerado.
-const prefixoCurto = await fetch(BASE + '/api/v1/hinos/query/ab.json');
-const passouPrefixo = prefixoCurto.status === 404;
-if (!passouPrefixo) falhas++;
-console.log(`${passouPrefixo ? 'OK  ' : 'FAIL'} ${prefixoCurto.status} /api/v1/hinos/query/ab.json (esperado 404)`);
+// Qualquer caminho inexistente: status 404 e corpo JSON (404.html do build).
+for (const caminho of ['/api/v1/troparios/nao-existe.json', '/api/v1/hinos/query/ab.json']) {
+  const r = await fetch(BASE + caminho);
+  const corpo = await r.json().catch(() => null);
+  const passou = r.status === 404 && corpo?.erro === 404;
+  if (!passou) falhas++;
+  console.log(`${passou ? 'OK  ' : 'FAIL'} ${r.status} ${caminho} (404 em JSON)`);
+}
 
 // Cliente com cache (public/slujb.js): 1º carregamento baixa tudo; os seguintes,
 // dentro do intervalo, não fazem pedido; depois dele, só versao.json.

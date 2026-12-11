@@ -160,6 +160,8 @@ async function main() {
   await writeFile(path.join(DIST, '.nojekyll'), '');
   // Página inicial (guia de uso e busca) vem de public/.
   await cp(path.join(ROOT, 'public'), DIST, { recursive: true });
+  // Pages serve este arquivo para qualquer caminho inexistente (status 404): o corpo é JSON.
+  await writeFile(path.join(DIST, '404.html'), json({ erro: 404, mensagem: 'Não encontrado' }));
 
   // 6) Confere o spec contra o que foi gerado.
   for (const { nome } of COLECOES) {
