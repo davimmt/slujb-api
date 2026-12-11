@@ -22,7 +22,7 @@ Dockerfile, Makefile   # build e teste em container
 
 ## Endpoints de leitura
 
-Site: `https://davimmt.github.io/slujb-api/`. A página inicial (`/`) tem um guia de uso e uma busca de tropários e kondákions.
+Site: `https://davimmt.github.io/slujb-api/`. A página inicial (`/`) tem a busca de hinos (clique em um para abrir em tela cheia) e um link para `/api/`, que traz o guia de uso, a base URL e os exemplos de código.
 
 Todos os endereços da API começam com `/api/v1/`, por exemplo `/api/v1/troparios/ressurrecional_t6.json`.
 

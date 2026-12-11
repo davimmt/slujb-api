@@ -12,6 +12,7 @@ const TIPOS = {
   '.json': 'application/json; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.jpg': 'image/jpeg',
 };
 
 createServer(async (req, res) => {

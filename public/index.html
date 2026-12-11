@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>slujb-api</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" href="favicon.jpg" />
   <style>
     @font-face {
       font-family: "Noto Serif";
@@ -47,67 +47,13 @@
     header.top { padding: 28px 0 22px; border-bottom: 1px solid var(--border); }
     header.top h1 { margin: 0; font-size: 2rem; color: var(--primary); }
     header.top p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+    header.top .guia { margin-top: 10px; font-size: 15px; }
 
-    section { padding: 28px 0; border-bottom: 1px solid var(--border); }
-    section:last-of-type { border-bottom: 0; }
-    h2 { margin: 0 0 14px; font-size: 1.2rem; color: var(--primary); letter-spacing: .04em; text-transform: uppercase; }
+    /* .wrap zera o padding vertical; main.wrap restaura o espaço abaixo da linha */
+    main.wrap { padding-top: 36px; padding-bottom: 28px; }
+    h2 { margin: 0 0 16px; font-size: 1.2rem; color: var(--primary); letter-spacing: .04em; text-transform: uppercase; }
     p { margin: 0 0 12px; }
     small { color: var(--muted); }
-
-    code, pre {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-    }
-    code { padding: 1px 6px; color: var(--secondary); }
-
-    table { width: 100%; border-collapse: collapse; font-size: 15px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .18em; }
-
-    /* abas de exemplo */
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
-    .tabs button {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 6px 6px 0 0;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .tabs button:hover { color: var(--secondary); }
-    .tabs button[aria-selected="true"] {
-      color: var(--primary);
-      border-color: rgb(185 28 28 / 0.5);
-      background: var(--surface);
-    }
-    .codebox { position: relative; }
-    #copy {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      border: 1px solid var(--border);
-      background: var(--background);
-      color: var(--muted);
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 14px;
-      line-height: 1.2;
-      cursor: pointer;
-    }
-    #copy:hover { color: var(--secondary); }
-    #copy.ok { color: var(--secondary); border-color: rgb(185 28 28 / 0.5); }
-    #code {
-      margin: 0 0 4px;
-      padding: 14px 16px;
-      overflow-x: auto;
-      white-space: pre;
-      border-radius: 0 6px 6px 6px;
-      line-height: 1.5;
-    }
 
     /* busca */
     input#search {
@@ -132,8 +78,9 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
+      cursor: pointer;
     }
-    article.hino:hover { border-color: rgb(180 140 70 / 0.35); }
+    article.hino:hover, article.hino:focus-visible { border-color: rgb(180 140 70 / 0.35); outline: none; }
     .meta { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .22em; color: var(--muted); }
     .meta .id { text-transform: none; letter-spacing: 0; font-family: ui-monospace, monospace; font-size: 11px; color: var(--detail); }
     article.hino h3 { margin: 0 0 6px; font-size: 1.2rem; color: var(--primary); line-height: 1.4; }
@@ -155,51 +102,88 @@
     }
     .pager button:hover:not(:disabled) { color: var(--primary); border-color: rgb(185 28 28 / 0.5); }
     .pager button:disabled { opacity: .35; cursor: default; }
+
+    /* leitura: modal centralizado, 90% da tela; o fundo fica escurecido e clicar fora fecha */
+    dialog#leitura {
+      container-type: size; /* fonte em cqmin: proporcional ao modal, não à janela */
+      width: 90vw;
+      height: 90vh;
+      max-width: none;
+      max-height: none;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgb(28 19 10 / 0.96);
+      color: var(--secondary);
+      overflow-y: auto;
+    }
+    dialog#leitura::backdrop { background: rgb(20 11 7 / 0.72); backdrop-filter: blur(3px); }
+    dialog#leitura article.hino {
+      margin: 0;
+      padding: 56px 64px 40px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      cursor: default;
+    }
+    dialog#leitura .meta { font-size: max(12px, 1.6cqmin); }
+    dialog#leitura article.hino h3 { font-size: max(22px, 4.2cqmin); margin-bottom: 10px; }
+    dialog#leitura .versos p { font-size: max(17px, 2.7cqmin); line-height: 1.85; margin-bottom: 1.2em; }
+    /* celular e tablet: o modal é mais estreito que alto (ou o texto ficaria pequeno), então a escala passa a ser pela largura */
+    @media (max-width: 600px) {
+      dialog#leitura article.hino { padding: 56px 22px 32px; }
+      dialog#leitura .meta { font-size: 3cqw; }
+      dialog#leitura article.hino h3 { font-size: 7cqw; }
+      dialog#leitura .versos p { font-size: 5cqw; line-height: 1.7; }
+    }
+    @media (min-width: 601px) and (max-width: 1100px) {
+      dialog#leitura article.hino { padding: 64px 56px 48px; }
+      dialog#leitura .meta { font-size: 1.8cqw; }
+      dialog#leitura article.hino h3 { font-size: 4.8cqw; }
+      dialog#leitura .versos p { font-size: 3.1cqw; line-height: 1.8; }
+    }
+    #fechar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--secondary);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #fechar:hover { color: var(--primary); }
   </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
       <h1>slujb-api</h1>
-      <p>Partes móveis do Octoecos e do Menaion, em JSON, para montar qualquer serviço litúrgico.</p>
+      <p>Partes móveis do Octoecos e do Menaion, em JSON, para montagem de serviços litúrgico.</p>
+      <p class="guia"><a href="api/">Como usar a API →</a></p>
     </div>
   </header>
 
   <main class="wrap">
-    <section>
-      <h2>Como usar</h2>
-      <p>
-        API somente leitura, publicada como arquivos JSON estáticos. Não há parâmetros: cada URL é um arquivo.
-        Todos os endereços começam com <code>api/v1/</code>. Para descobrir o que existe, comece pelo índice.
-      </p>
-      <table>
-        <thead>
-          <tr><th>Endereço</th><th>Conteúdo</th></tr>
-        </thead>
-        <tbody id="endpoints"></tbody>
-      </table>
-
-      <p style="margin-top:22px"><small>Exemplo: partes do Octoecos do tom 6</small></p>
-      <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="codebox">
-        <button id="copy" type="button" title="Copiar" aria-label="Copiar exemplo">📋︎</button>
-        <pre id="code"></pre>
-      </div>
-    </section>
-
-    <section>
-      <h2>Pesquisar</h2>
-      <input id="search" type="search" placeholder="Pesquisar por título, tom ou texto..." autocomplete="off" />
-      <p id="count"></p>
-      <p id="status">Carregando…</p>
-      <div id="results"></div>
-      <div class="pager">
-        <button id="prev" disabled>Anterior</button>
-        <span id="pageInfo"></span>
-        <button id="next" disabled>Próxima</button>
-      </div>
-    </section>
+    <h2>Pesquisar hinos</h2>
+    <input id="search" type="search" placeholder="Pesquisar por título, tom ou texto..." autocomplete="off" />
+    <p id="count"></p>
+    <p id="status">Carregando…</p>
+    <div id="results"></div>
+    <div class="pager">
+      <button id="prev" disabled>Anterior</button>
+      <span id="pageInfo"></span>
+      <button id="next" disabled>Próxima</button>
+    </div>
   </main>
+
+  <dialog id="leitura" aria-label="Hino">
+    <button id="fechar" type="button" aria-label="Fechar">✕</button>
+    <div id="leitura-conteudo"></div>
+  </dialog>
 
   <script type="module">
     const PAGE_SIZE = 8;
@@ -213,139 +197,7 @@
     const prev = $("prev");
     const next = $("next");
     const status = $("status");
-
-    /* ---------- endpoints ---------- */
-
-    const ENDPOINTS = [
-      ["api/v1/indice.json", "Índice: fontes, coleções, ids e tons disponíveis"],
-      ["api/v1/troparios.json", "Todos os tropários, com o texto"],
-      ["api/v1/troparios/{id}.json", "Um tropário, ex.: ressurrecional_t6.json"],
-      ["api/v1/kondakios.json", "Todos os kondákions, com o texto"],
-      ["api/v1/kondakios/{id}.json", "Um kondákion, ex.: demetrio.json"],
-      ["api/v1/dogmaticos.json", "Todos os dogmáticos, com o texto"],
-      ["api/v1/dogmaticos/{id}.json", "Um dogmático, ex.: ressurrecional_t6.json"],
-      ["api/v1/octoecos/{tom}.json", "Tropário, kondákion e dogmática do tom (1 a 8)"],
-      ["api/v1/openapi.json", "Especificação OpenAPI 3.0"],
-    ];
-
-    $("endpoints").innerHTML = ENDPOINTS.map(
-      ([path, desc]) =>
-        `<tr><td><a href="${BASE}${path}"><code>${path}</code></a></td><td>${desc}</td></tr>`
-    ).join("");
-
-    /* ---------- exemplos com abas ---------- */
-
-    const EXEMPLO_URL = () => `${BASE}api/v1/octoecos/6.json`;
-
-    const EXEMPLOS = {
-      "cURL": () => `curl -s "${EXEMPLO_URL()}"
-
-# tropário específico: tom 1 do domingo
-curl -s ${BASE}api/v1/troparios/ressurrecional_t1.json`,
-
-      "Python": () => `import json
-import urllib.request
-
-url = "${EXEMPLO_URL()}"
-with urllib.request.urlopen(url) as r:
-    octoecos = json.load(r)
-
-print(octoecos["tropario"]["titulo"], octoecos["tom"])
-print(octoecos["tropario"]["versos"][0])`,
-
-      "JS": () => `const r = await fetch("${EXEMPLO_URL()}");
-const octoecos = await r.json();
-
-console.log(octoecos.tropario.titulo, octoecos.tom);
-console.log(octoecos.tropario.versos[0]);`,
-
-      "Go": () => `package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-)
-
-type Octoecos struct {
-	Tom      int \`json:"tom"\`
-	Tropario struct {
-		Titulo string     \`json:"titulo"\`
-		Versos [][]string \`json:"versos"\`
-	} \`json:"tropario"\`
-}
-
-func main() {
-	resp, err := http.Get("${EXEMPLO_URL()}")
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var octoecos Octoecos
-	if err := json.NewDecoder(resp.Body).Decode(&octoecos); err != nil {
-		panic(err)
-	}
-	fmt.Println(octoecos.Tropario.Titulo, octoecos.Tom)
-}`,
-
-      "Java": () => `import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-
-public class Octoecos {
-    public static void main(String[] args) throws Exception {
-        var req = HttpRequest.newBuilder(URI.create("${EXEMPLO_URL()}")).build();
-        var resp = HttpClient.newHttpClient()
-                .send(req, HttpResponse.BodyHandlers.ofString());
-
-        // JSON bruto; use Jackson ou Gson para ler os campos
-        System.out.println(resp.body());
-    }
-}`,
-    };
-
-    const tabs = $("tabs");
-    const code = $("code");
-    tabs.innerHTML = Object.keys(EXEMPLOS)
-      .map((lang, i) => `<button role="tab" aria-selected="${i === 0}" data-lang="${lang}">${lang}</button>`)
-      .join("");
-
-    function mostrarExemplo(lang) {
-      code.textContent = EXEMPLOS[lang]();
-      tabs.querySelectorAll("button").forEach((b) =>
-        b.setAttribute("aria-selected", String(b.dataset.lang === lang))
-      );
-    }
-
-    tabs.addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-lang]");
-      if (b) mostrarExemplo(b.dataset.lang);
-    });
-    mostrarExemplo("cURL");
-
-    const copyBtn = $("copy");
-    copyBtn.addEventListener("click", async () => {
-      const texto = code.textContent;
-      try {
-        await navigator.clipboard.writeText(texto);
-      } catch {
-        // navegadores sem clipboard API (ou sem contexto seguro): usa seleção
-        const ta = document.createElement("textarea");
-        ta.value = texto;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      }
-      copyBtn.textContent = "✓";
-      copyBtn.classList.add("ok");
-      setTimeout(() => {
-        copyBtn.textContent = "📋︎";
-        copyBtn.classList.remove("ok");
-      }, 1500);
-    });
+    const leitura = $("leitura");
 
     /* ---------- busca ---------- */
 
@@ -355,11 +207,33 @@ public class Octoecos {
     const normalize = (s) =>
       String(s ?? "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+    // Casa na mesma forma sem acento do filtro, e marca os caracteres originais (ó → o, ã → a).
     function highlight(text, q) {
-      const escaped = esc(text);
-      if (!q) return escaped;
-      const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-      return escaped.replace(re, (m) => `<mark>${m}</mark>`);
+      const chars = [...String(text)];
+      const alvo = normalize(q);
+      if (!alvo) return esc(text);
+
+      const norm = [];   // texto normalizado, caractere a caractere
+      const origem = []; // de qual caractere original veio cada um
+      chars.forEach((c, i) => {
+        for (const n of normalize(c)) { norm.push(n); origem.push(i); }
+      });
+
+      const marcado = new Array(chars.length).fill(false);
+      const N = norm.join("");
+      for (let pos = N.indexOf(alvo); pos !== -1; pos = N.indexOf(alvo, pos + alvo.length)) {
+        for (let k = pos; k < pos + alvo.length; k++) marcado[origem[k]] = true;
+      }
+
+      let out = "";
+      let aberto = false;
+      chars.forEach((c, i) => {
+        if (marcado[i] && !aberto) { out += "<mark>"; aberto = true; }
+        if (!marcado[i] && aberto) { out += "</mark>"; aberto = false; }
+        out += esc(c);
+      });
+      if (aberto) out += "</mark>";
+      return out;
     }
 
     const params = new URL(location.href).searchParams;
@@ -385,6 +259,19 @@ public class Octoecos {
         .join("");
     }
 
+    // i: posição em `filtered` (só na lista, para abrir em tela cheia)
+    function hinoHtml(item, q, i) {
+      const interativo = i === undefined ? "" : ` data-i="${i}" tabindex="0" role="button"`;
+      return `
+        <article class="hino"${interativo}>
+          <p class="meta">${esc(item.tipo)} — Tom ${item.tom}
+            <span class="id">· ${esc(item.id)}</span></p>
+          <h3>${highlight(item.titulo, q)}</h3>
+          <div class="divider"></div>
+          <div class="versos">${versosHtml(item.versos, q)}</div>
+        </article>`;
+    }
+
     function applyFilter() {
       const q = normalize(query);
       filtered = items.filter((item) =>
@@ -402,16 +289,7 @@ public class Octoecos {
 
       results.innerHTML = filtered
         .slice(start, start + PAGE_SIZE)
-        .map(
-          (item) => `
-            <article class="hino">
-              <p class="meta">${esc(item.tipo)} — Tom ${item.tom}
-                <span class="id">· ${esc(item.id)}</span></p>
-              <h3>${highlight(item.titulo, query)}</h3>
-              <div class="divider"></div>
-              <div class="versos">${versosHtml(item.versos, query)}</div>
-            </article>`
-        )
+        .map((item, i) => hinoHtml(item, query, start + i))
         .join("");
 
       count.textContent = `${filtered.length} resultado(s)`;
@@ -419,6 +297,29 @@ public class Octoecos {
       prev.disabled = page <= 1;
       next.disabled = page >= totalPages;
     }
+
+    function abrir(item) {
+      $("leitura-conteudo").innerHTML = hinoHtml(item, query);
+      leitura.showModal();
+    }
+
+    results.addEventListener("click", (e) => {
+      const a = e.target.closest("article.hino");
+      if (a) abrir(filtered[+a.dataset.i]);
+    });
+    results.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches("article.hino")) {
+        e.preventDefault();
+        abrir(filtered[+e.target.dataset.i]);
+      }
+    });
+    $("fechar").addEventListener("click", () => leitura.close());
+    // Clique fora da caixa do diálogo (no fundo escurecido) fecha.
+    leitura.addEventListener("click", (e) => {
+      const r = leitura.getBoundingClientRect();
+      const fora = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      if (fora) leitura.close();
+    });
 
     search.addEventListener("input", (e) => {
       query = e.target.value;
