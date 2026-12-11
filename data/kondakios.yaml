@@ -229,7 +229,7 @@ apresentacao_mae_de_deus:
     - É hoje conduzida a casa do Senhor,
     - transportando nela a graça do Espírito Divino.
     - 'E diante dela os anjos de Deus clamam:'
-  - - “é este o tabernáculo celeste!
+  - - é este o tabernáculo celeste!
 transfiguracao:
   fonte: 2
   titulo: da Transfiguração do Senhor
@@ -422,3 +422,14 @@ terremoto:
     - pois não conhecemos outro Deus senão a Ti,
     - 'e aos que Te entoam hinos exclamaste:'
   - - Eu estou convosco, e ninguém será contra vós!
+alexandre_nevsky:
+  fonte: 2
+  titulo: ao Santo e Justo Príncipe Alexandre Nevsky
+  tom: 4
+  versos:
+    - - Assim como os teus parentes Bóris e Gleb a ti se manifestaram,
+      - trazendo-te auxílio celestial
+      - quando combateste contra Velgar, o sueco, e os seus guerreiros,
+      - assim, também agora, ó bem-aventurado Alexandre, vem em socorro do teu
+        povo,
+    - - e luta contra aqueles que se levantam contra nós.
