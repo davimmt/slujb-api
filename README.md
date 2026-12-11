@@ -14,7 +14,9 @@ data/troparios.yaml    # uma coleção por arquivo; chave = id
 data/kondakios.yaml
 scripts/build.mjs      # valida spec e dados, gera dist/
 scripts/serve.mjs      # servidor estático para teste local
-scripts/smoke.mjs      # confere URLs reais
+scripts/smoke.mjs      # confere URLs reais e o cliente com cache
+public/slujb.js        # cliente JS com cache (localStorage + versão)
+public/slujb.d.ts      # tipos do cliente
 Dockerfile, Makefile   # build e teste em container
 ```
 
@@ -38,6 +40,35 @@ Todos os endereços da API começam com `/api/v1/`, por exemplo `/api/v1/tropari
 | `/troparios.json` | todos os tropários, com o texto |
 | `/kondakios.json` | todos os kondákions, com o texto |
 | `/dogmaticos.json` | todos os dogmáticos, com o texto |
+
+### Cache no cliente (sem chamar a cada reload)
+
+| URL | Conteúdo |
+| --- | --- |
+| `/versao.json` | `{"versao":"<hash>"}`: hash de 12 caracteres do conteúdo, só muda quando algum texto muda |
+| `/tudo.json` | todas as coleções num arquivo, com a mesma `versao` |
+
+O jeito mais simples é usar o cliente `slujb.js`, publicado na raiz do site. Ele baixa `tudo.json` uma vez, guarda no `localStorage` e, nos reloads seguintes, responde do cache sem nenhum pedido. Depois de 6 h (configurável) ainda responde do cache na hora, mas confere `versao.json` em segundo plano e baixa tudo de novo apenas se a versão mudou. Sem rede, ou com a rede travada (timeout de 8 s), usa o cache. Os objetos devolvidos são congelados; para alterar, use `structuredClone`. Tipos para TypeScript em `slujb.d.ts` (copie para o projeto junto com o `.js`, se for vendorizar).
+
+```html
+<script type="module">
+  import { Slujb } from "https://davimmt.github.io/slujb-api/slujb.js";
+  const api = new Slujb({
+    // todas opcionais: base, intervalo (ms), timeout (ms), storage, fetch
+    onAtualizar: (dados) => console.log("textos novos:", dados.versao),
+  });
+
+  const t = await api.tropario("ressurrecional_t6");
+  const k = await api.kondakio("demetrio");
+  const o = await api.octoecos(6);          // { tom, tropario, kondakio, dogmatica }
+  const todos = await api.lista("troparios");
+  await api.atualizar();                     // força conferir a versão agora
+</script>
+```
+
+Para usar sem o cliente, a lógica é: guarde `tudo.json` e a `versao`; de tempos em tempos peça `versao.json` e, se mudou, peça `tudo.json?v={versao}` (o `?v=` evita o cache de 10 min do GitHub Pages logo depois de um deploy).
+
+Em app estático (ex.: Astro), dá para baixar `tudo.json` no build e não fazer nenhum pedido em runtime; o app só precisa de rebuild quando a `versao` mudar.
 
 ### Um item
 

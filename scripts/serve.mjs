@@ -11,6 +11,7 @@ const PORT = Number(process.argv[3] ?? 8080);
 const TIPOS = {
   '.json': 'application/json; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
 };
 
 createServer(async (req, res) => {
