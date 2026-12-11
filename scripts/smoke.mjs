@@ -52,6 +52,10 @@ const casos = [
     '/api/v1/octoecos/6.json',
     (o) => o.tom === 6 && o.tropario?.id === 'ressurrecional_t6' && o.kondakio?.id === 'ressurrecional_t6' && o.dogmatica?.id === 'ressurrecional_t6',
   ],
+  [
+    '/api/v1/hinos/query/mae.json',
+    (b) => b.prefixo === 'mae' && b.total === b.itens.length && b.total > 0 && b.itens.every((i) => i.url.startsWith('/api/v1/')),
+  ],
 ];
 
 let falhas = 0;
@@ -83,6 +87,12 @@ const naoExiste = await fetch(BASE + '/api/v1/troparios/nao-existe.json');
 const passou404 = naoExiste.status === 404;
 if (!passou404) falhas++;
 console.log(`${passou404 ? 'OK  ' : 'FAIL'} ${naoExiste.status} /api/v1/troparios/nao-existe.json (esperado 404)`);
+
+// Busca: prefixo com menos de 3 letras não é gerado.
+const prefixoCurto = await fetch(BASE + '/api/v1/hinos/query/ab.json');
+const passouPrefixo = prefixoCurto.status === 404;
+if (!passouPrefixo) falhas++;
+console.log(`${passouPrefixo ? 'OK  ' : 'FAIL'} ${prefixoCurto.status} /api/v1/hinos/query/ab.json (esperado 404)`);
 
 // Cliente com cache (public/slujb.js): 1º carregamento baixa tudo; os seguintes,
 // dentro do intervalo, não fazem pedido; depois dele, só versao.json.

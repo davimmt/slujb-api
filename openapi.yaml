@@ -27,6 +27,8 @@ tags:
     description: Dogmáticos (theotokia) do Octoecos, um por tom (`ressurrecional_tN`).
   - name: Octoecos
     description: Partes móveis do Octoecos agrupadas por tom.
+  - name: Busca
+    description: Hinos por palavra, com o início de uma palavra (prefixo).
 
 paths:
   /indice.json:
@@ -166,6 +168,34 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Octoecos'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+
+  /hinos/query/{prefixo}.json:
+    parameters:
+      - name: prefixo
+        in: path
+        required: true
+        description: 'Início de uma palavra, sem acento e em minúsculas (ex.: `mae`, `ressurr`). Mínimo de 3 letras.'
+        schema:
+          type: string
+          minLength: 3
+          pattern: '^[a-z0-9]+$'
+    get:
+      tags: [Busca]
+      operationId: buscarHinos
+      summary: Hinos com alguma palavra que começa com o prefixo
+      description: |
+        Um arquivo gerado no build para cada prefixo de palavra com 3 letras ou mais, a partir
+        dos títulos e versos de todas as coleções. Só existem os prefixos gerados: os demais
+        devolvem 404. Frases com mais de uma palavra não estão cobertas.
+      responses:
+        '200':
+          description: Hinos que têm alguma palavra começando com o prefixo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Busca'
         '404':
           $ref: '#/components/responses/NaoEncontrado'
 
@@ -337,6 +367,23 @@ components:
                 type: integer
                 minimum: 1
                 maximum: 8
+
+    Busca:
+      type: object
+      description: Hinos (resumidos, sem o texto) com alguma palavra que começa com o prefixo. Use `url` de cada item para o texto completo.
+      required: [prefixo, total, itens]
+      additionalProperties: false
+      properties:
+        prefixo:
+          type: string
+          pattern: '^[a-z0-9]{3,}$'
+        total:
+          type: integer
+          minimum: 1
+        itens:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemIndice'
 
     Octoecos:
       type: object
