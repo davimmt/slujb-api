@@ -3,6 +3,7 @@ name: Deploy slujb-api to Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -42,15 +43,19 @@ jobs:
           BASE_URL=http://localhost:8080 npm run smoke
 
       - name: Configurar Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Enviar artefato
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     name: Deploy
+    # PR só roda o build e o smoke test; publicar é só no push para main.
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
