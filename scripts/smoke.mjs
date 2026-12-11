@@ -1,16 +1,27 @@
 #!/usr/bin/env node
 // Smoke test: sobe o servidor do dist/ e confere URLs reais.
 // Uso: BASE_URL=http://localhost:8080 node scripts/smoke.mjs
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+
 const BASE = process.env.BASE_URL ?? 'http://localhost:8080';
+
+// Os totais esperados vêm dos próprios YAML de data/: adicionar um hino não quebra o smoke.
+const TOTAL = Object.fromEntries(
+  ['troparios', 'kondakios', 'dogmaticos'].map((nome) => [
+    nome,
+    Object.keys(parse(readFileSync(new URL(`../data/${nome}.yaml`, import.meta.url), 'utf8')) ?? {}).length,
+  ]),
+);
 
 const casos = [
   ['/api/v1/openapi.json', (s) => s.openapi?.startsWith('3.0') && '/troparios/{id}.json' in s.paths],
   [
     '/api/v1/indice.json',
     (i) =>
-      i.colecoes.some((c) => c.nome === 'troparios' && c.total === 41) &&
-      i.colecoes.some((c) => c.nome === 'kondakios' && c.total === 41) &&
-      i.colecoes.some((c) => c.nome === 'dogmaticos' && c.total === 8) &&
+      i.colecoes.some((c) => c.nome === 'troparios' && c.total === TOTAL.troparios) &&
+      i.colecoes.some((c) => c.nome === 'kondakios' && c.total === TOTAL.kondakios) &&
+      i.colecoes.some((c) => c.nome === 'dogmaticos' && c.total === TOTAL.dogmaticos) &&
       i.octoecos.tons.length === 8 &&
       Object.keys(i.fontes).length === 2 &&
       i.octoecos.url === '/api/v1/octoecos/{tom}.json',
@@ -20,11 +31,11 @@ const casos = [
     '/api/v1/tudo.json',
     (t) =>
       /^[0-9a-f]{12}$/.test(t.versao) &&
-      t.colecoes.troparios?.length === 41 &&
-      t.colecoes.kondakios?.length === 41 &&
-      t.colecoes.dogmaticos?.length === 8,
+      t.colecoes.troparios?.length === TOTAL.troparios &&
+      t.colecoes.kondakios?.length === TOTAL.kondakios &&
+      t.colecoes.dogmaticos?.length === TOTAL.dogmaticos,
   ],
-  ['/api/v1/troparios.json', (l) => Array.isArray(l) && l.length === 41],
+  ['/api/v1/troparios.json', (l) => Array.isArray(l) && l.length === TOTAL.troparios],
   [
     '/api/v1/troparios/rei_dos_ceus.json',
     (t) => t.id === 'rei_dos_ceus' && t.tom === 6,
@@ -37,8 +48,8 @@ const casos = [
     '/api/v1/troparios/terremoto.json',
     (t) => t.id === 'terremoto' && t.fonte === 2 && t.tom === 8,
   ],
-  ['/api/v1/kondakios.json', (l) => Array.isArray(l) && l.length === 41],
-  ['/api/v1/dogmaticos.json', (l) => Array.isArray(l) && l.length === 8],
+  ['/api/v1/kondakios.json', (l) => Array.isArray(l) && l.length === TOTAL.kondakios],
+  ['/api/v1/dogmaticos.json', (l) => Array.isArray(l) && l.length === TOTAL.dogmaticos],
   ['/api/v1/dogmaticos/ressurrecional_t6.json', (d) => d.id === 'ressurrecional_t6' && d.fonte === 1 && d.tom === 6],
   [
     '/api/v1/kondakios/ressurrecional_t6.json',
@@ -120,7 +131,7 @@ for (const caminho of ['/api/v1/troparios/nao-existe.json', '/api/v1/hinos/query
   const casosCliente = [
     ['1º carregamento baixa tudo.json', t?.tom === 6 && pedidos[0] === '/api/v1/tudo.json'],
     ['reload dentro do intervalo não faz pedido', depoisCache === 1 && o.dogmatica?.id === 'ressurrecional_t6'],
-    ['intervalo vencido responde do cache e confere só versao.json', dadosVencido.colecoes.troparios.length === 41 && pedidos[1] === '/api/v1/versao.json'],
+    ['intervalo vencido responde do cache e confere só versao.json', dadosVencido.colecoes.troparios.length === TOTAL.troparios && pedidos[1] === '/api/v1/versao.json'],
     ['atualizar() pede só versao.json', pedidos.length === 3 && pedidos[2] === '/api/v1/versao.json'],
     ['item inexistente devolve null', (await novo(60_000).tropario('nao-existe')) === null],
     ['dados vêm congelados', Object.isFrozen(t) && Object.isFrozen(t.versos[0])],
@@ -129,11 +140,11 @@ for (const caminho of ['/api/v1/troparios/nao-existe.json', '/api/v1/hinos/query
   // Sem rede e com rede travada: usa o cache; o travado respeita o timeout.
   const opts = { base: BASE + '/api/v1/', storage, intervalo: 0 };
   const offline = new Slujb({ ...opts, fetch: () => Promise.reject(new Error('offline')) });
-  casosCliente.push(['offline usa o cache', (await offline.atualizar()).colecoes.troparios.length === 41]);
+  casosCliente.push(['offline usa o cache', (await offline.atualizar()).colecoes.troparios.length === TOTAL.troparios]);
   const travado = new Slujb({ ...opts, timeout: 200, fetch: () => new Promise(() => {}) });
   const inicio = Date.now();
   const r = await travado.atualizar();
-  casosCliente.push(['rede travada cai no cache após o timeout', r.colecoes.troparios.length === 41 && Date.now() - inicio < 2000]);
+  casosCliente.push(['rede travada cai no cache após o timeout', r.colecoes.troparios.length === TOTAL.troparios && Date.now() - inicio < 2000]);
 
   // Concorrência: atualizar() no meio de outra carga não perde a sua promessa.
   const conc = novo(60_000);
