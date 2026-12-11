@@ -2,7 +2,7 @@
 // Gera a API estática em dist/api/v1 a partir de data/*.yaml.
 // Falha (exit 1) se o openapi.yaml (fonte, em YAML) for inválido, se algum item não respeitar
 // o schema, ou se o spec documentar uma URL que não foi gerada.
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
@@ -19,6 +19,7 @@ const API = path.join(DIST, 'api', 'v1');
 const COLECOES = [
   { nome: 'troparios', schema: 'Tropario' },
   { nome: 'kondakios', schema: 'Kondakio' },
+  { nome: 'dogmaticos', schema: 'Hino' },
 ];
 
 const json = (obj) => JSON.stringify(obj);
@@ -84,14 +85,15 @@ async function main() {
     console.log(`${nome}: ${lista.length} itens`);
   }
 
-  // 3) Octoecos: por tom, junta as partes de id dN das coleções disponíveis.
+  // 3) Octoecos: por tom, junta as partes de id ressurrecional_tN das coleções disponíveis.
   const checarOctoecos = validar('Octoecos');
   const tons = [];
   for (let tom = 1; tom <= 8; tom++) {
-    const id = `d${tom}`;
+    const id = `ressurrecional_t${tom}`;
     const oct = { tom };
     if (porColecao.troparios?.[id]) oct.tropario = porColecao.troparios[id];
     if (porColecao.kondakios?.[id]) oct.kondakio = porColecao.kondakios[id];
+    if (porColecao.dogmaticos?.[id]) oct.dogmatica = porColecao.dogmaticos[id];
     if (Object.keys(oct).length === 1) continue;
 
     if (!checarOctoecos(oct)) {
@@ -112,14 +114,8 @@ async function main() {
   // 4) O spec é publicado junto com a API.
   await writeFile(path.join(API, 'openapi.json'), json(spec));
   await writeFile(path.join(DIST, '.nojekyll'), '');
-  await writeFile(
-    path.join(DIST, 'index.html'),
-    `<!doctype html>\n<meta charset="utf-8">\n<title>slujb-api</title>\n` +
-      `<h1>slujb-api</h1>\n<ul>\n` +
-      `<li><a href="api/v1/openapi.json">spec</a></li>\n` +
-      `<li><a href="api/v1/indice.json">index</a></li>\n` +
-      `</ul>\n`,
-  );
+  // Página inicial (guia de uso e busca) vem de public/.
+  await cp(path.join(ROOT, 'public'), DIST, { recursive: true });
 
   // 5) Confere o spec contra o que foi gerado.
   for (const { nome } of COLECOES) {
@@ -135,6 +131,11 @@ async function main() {
     if (!existsSync(path.join(API, p))) {
       throw new Error(`openapi.yaml documenta ${p}, mas o arquivo não foi gerado`);
     }
+  }
+
+  // Páginas /api/ e /api/v1/: mostram a BASE e os endereços.
+  for (const dir of [path.join(DIST, 'api'), API]) {
+    await cp(path.join(ROOT, 'templates', 'api.html'), path.join(dir, 'index.html'));
   }
 
   console.log(`ok: ${path.relative(ROOT, API)}`);

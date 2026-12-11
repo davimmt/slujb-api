@@ -2,7 +2,7 @@
 # Chave = id, usado na URL: /api/v1/troparios/{id}.json
 # fonte: 1 = octoecos, 2 = menaion.
 # versos: separados por // no original; cada bloco é uma lista de linhas (separadas por /).
-d1:
+ressurrecional_t1:
   fonte: 1
   titulo: Ressurrecional
   tom: 1
@@ -17,7 +17,7 @@ d1:
     - Glória à Tua Realeza!
     - Glória à Tua Providência,
   - - ó Amigo do homem“.
-d2:
+ressurrecional_t2:
   fonte: 1
   titulo: Ressurrecional
   tom: 2
@@ -27,7 +27,7 @@ d2:
     - E quando fizeste erguer os mortos das profundezas da terra,
     - 'todos os Poderes celestes Te aclamaram, dizendo:'
   - - “Glória a Ti, ó Cristo nosso Deus e Autor da Vida!”
-d3:
+ressurrecional_t3:
   fonte: 1
   titulo: Ressurrecional
   tom: 3
@@ -40,7 +40,7 @@ d3:
     - arrancou-nos das profundezas do Inferno,
     - e concedeu ao mundo
   - - a Sua infinita misericórdia.
-d4:
+ressurrecional_t4:
   fonte: 1
   titulo: Ressurrecional
   tom: 4
@@ -52,7 +52,7 @@ d4:
     - “A morte está vencida!
     - Pois Cristo, nosso Deus, ressuscitou
   - - e concedeu ao mundo a Sua infinita misericórdia!”
-d5:
+ressurrecional_t5:
   fonte: 1
   titulo: Ressurrecional
   tom: 5
@@ -64,7 +64,7 @@ d5:
     - sofrer a morte na Cruz
     - para dar a vida a todos os mortos,
   - - pela Sua gloriosa Ressurreição.
-d6:
+ressurrecional_t6:
   fonte: 1
   titulo: Ressurrecional
   tom: 6
@@ -77,7 +77,7 @@ d6:
     - Tu despojaste o Inferno, sem seres por ele atingido,
     - foste ao encontro da Virgem dando-nos a vida.
   - - Ó Senhor, ressuscitado dentre os mortos, glória a Ti!
-d7:
+ressurrecional_t7:
   fonte: 1
   titulo: Ressurrecional
   tom: 7
@@ -89,7 +89,7 @@ d7:
     - anunciar que Tu ressuscitaste, ó Cristo nosso Deus,
     - concedendo ao mundo
   - - a Tua grande misericórdia.
-d8:
+ressurrecional_t8:
   fonte: 1
   titulo: Ressurrecional
   tom: 8

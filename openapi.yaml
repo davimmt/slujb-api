@@ -7,7 +7,7 @@ info:
     principais: o Octoecos (ciclo de oito tons) e o Menaion (festas e santos).
     Vale para qualquer serviço (Divina Liturgia, Vésperas, Vigílias, Completas
     etc.): a API traz só os textos móveis, não a ordem do serviço.
-    Hoje: tropários e kondakia. Depois: estiquerios, prokimenos, megalinários.
+    Hoje: tropários e kondákions. Depois: estiquerios, prokimenos, megalinários.
 
     Não há processamento no servidor. Cada URL corresponde a um arquivo JSON
     gerado a partir de `data/*.yaml` pelo script de build e publicado pelo
@@ -20,9 +20,11 @@ tags:
   - name: Índice
     description: Lista do que pode ser pedido à API.
   - name: Tropários
-    description: Tropários do Octoecos (`dN`) e do Menaion (festas e santos).
+    description: Tropários do Octoecos (`ressurrecional_tN`) e do Menaion (festas e santos).
   - name: Kondakios
-    description: Kondakia do Octoecos (`dN`) e do Menaion.
+    description: Kondákions do Octoecos (`ressurrecional_tN`) e do Menaion.
+  - name: Dogmáticos
+    description: Dogmáticos (theotokia) do Octoecos, um por tom (`ressurrecional_tN`).
   - name: Octoecos
     description: Partes móveis do Octoecos agrupadas por tom.
 
@@ -79,10 +81,10 @@ paths:
     get:
       tags: [Kondakios]
       operationId: listarKondakios
-      summary: Lista todos os kondakia
+      summary: Lista todos os kondákions
       responses:
         '200':
-          description: Lista de kondakia.
+          description: Lista de kondákions.
           content:
             application/json:
               schema:
@@ -96,14 +98,46 @@ paths:
     get:
       tags: [Kondakios]
       operationId: obterKondakio
-      summary: Obtém um kondakion pelo id
+      summary: Obtém um kondákion pelo id
       responses:
         '200':
-          description: Kondakion.
+          description: Kondákion.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Kondakio'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+
+  /dogmaticos.json:
+    get:
+      tags: [Dogmáticos]
+      operationId: listarDogmaticos
+      summary: Lista todos os dogmáticos
+      responses:
+        '200':
+          description: Lista de dogmáticos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Hino'
+
+  /dogmaticos/{id}.json:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Dogmáticos]
+      operationId: obterDogmatico
+      summary: Obtém um dogmático pelo id
+      responses:
+        '200':
+          description: Dogmático.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Hino'
         '404':
           $ref: '#/components/responses/NaoEncontrado'
 
@@ -122,9 +156,9 @@ paths:
       operationId: obterOctoecos
       summary: Partes móveis do Octoecos para um tom
       description: |
-        Junta, para o tom informado, as partes de id `dN` (N = tom) disponíveis
-        em cada coleção. Campos ausentes significam que a coleção ainda não
-        tem o item correspondente.
+        Junta, para o tom informado, as partes de id `ressurrecional_tN` (N = tom) disponíveis
+        em cada coleção: tropário, kondákion e dogmática. Campos ausentes
+        significam que a coleção ainda não tem o item correspondente.
       responses:
         '200':
           description: Partes móveis do tom.
@@ -154,7 +188,7 @@ components:
     Hino:
       type: object
       description: |
-        Texto de um hino litúrgico (tropário, kondakion). `versos` preserva as pausas do texto
+        Texto de um hino litúrgico (tropário, kondákion). `versos` preserva as pausas do texto
         original: cada bloco corresponde a um trecho separado por `//`, e cada
         linha dentro dele corresponde a um trecho separado por `/`.
       required: [id, fonte, titulo, tom, versos]
@@ -192,7 +226,7 @@ components:
         - $ref: '#/components/schemas/Hino'
 
     Kondakio:
-      description: Kondakion do Octoecos ou do Menaion.
+      description: Kondákion do Octoecos ou do Menaion.
       allOf:
         - $ref: '#/components/schemas/Hino'
 
@@ -271,7 +305,7 @@ components:
 
     Octoecos:
       type: object
-      description: Partes móveis do Octoecos para um tom.
+      description: Partes móveis do Octoecos para um tom (tropário, kondákion e dogmática).
       required: [tom]
       additionalProperties: false
       properties:
@@ -283,3 +317,5 @@ components:
           $ref: '#/components/schemas/Tropario'
         kondakio:
           $ref: '#/components/schemas/Kondakio'
+        dogmatica:
+          $ref: '#/components/schemas/Hino'

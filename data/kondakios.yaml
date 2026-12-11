@@ -1,8 +1,8 @@
-# Kondakia do slujba (src/data/kondakions.json), convertidos em lote.
+# Kondákions do slujba (src/data/kondákions.json), convertidos em lote.
 # Chave = id, usado na URL: /api/v1/kondakios/{id}.json
 # fonte: 1 = octoecos, 2 = menaion.
 # versos: separados por // no original; cada bloco é uma lista de linhas (separadas por /).
-d1:
+ressurrecional_t1:
   fonte: 1
   titulo: Ressurrecional
   tom: 1
@@ -14,7 +14,7 @@ d1:
     - Adão rejubila, ó Mestre;
     - 'e Eva, doravante liberta das suas cadeias, proclama na alegria:'
   - - ó Cristo, Tu és aquele que concede a todos os homens a ressurreição!
-d2:
+ressurrecional_t2:
   fonte: 1
   titulo: Ressurrecional
   tom: 2
@@ -24,7 +24,7 @@ d2:
     - A Criação diante desta visão rejubila Contigo.
     - Adão está em júbilo
   - - e o mundo, ó meu Salvador, louva-Te para sempre.
-d3:
+ressurrecional_t3:
   fonte: 1
   titulo: Ressurrecional
   tom: 3
@@ -34,7 +34,7 @@ d3:
     - Hoje Adão festeja e Eva rejubila,
     - e com eles os Profetas e Patriarcas, sem cessar
   - - louvam o divino poder da Tua autoridade.
-d4:
+ressurrecional_t4:
   fonte: 1
   titulo: Ressurrecional
   tom: 4
@@ -44,7 +44,7 @@ d4:
     - das amarras do túmulo,
     - e quebrou as portas do Inferno,
   - - e como Mestre, ressuscitou ao terceiro dia.
-d5:
+ressurrecional_t5:
   fonte: 1
   titulo: Ressurrecional
   tom: 5
@@ -56,7 +56,7 @@ d5:
     - e libertou Adão da maldição, ó Tu Que amas a humanidade.
     - 'Por isso, nós todos clamamos:'
   - - Salva-nos, ó Senhor.
-d6:
+ressurrecional_t6:
   fonte: 1
   titulo: Ressurrecional
   tom: 6
@@ -67,7 +67,7 @@ d6:
     - concedeu a ressurreição ao gênero humano.
     - Pois Ele é o Salvador de todos, a Ressurreição e a Vida
   - - e o Deus de todos.
-d7:
+ressurrecional_t7:
   fonte: 1
   titulo: Ressurrecional
   tom: 7
@@ -79,7 +79,7 @@ d7:
     - 'os Profetas rejubilam à uma só voz, dizendo:'
     - “O Salvador veio para aqueles que têm Fé.
   - - Saiam, ó fiéis, para a Ressurreição.”
-d8:
+ressurrecional_t8:
   fonte: 1
   titulo: Ressurrecional
   tom: 8

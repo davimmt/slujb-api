@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>slujb-api · API v1</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --background: #140b07; --surface: #1c130a; --primary: #b91c1c;
+      --secondary: #e3c98d; --detail: #44403c; --muted: #8f7b5a;
+      --border: rgb(180 140 70 / 0.18);
+    }
+    * { box-sizing: border-box; font-family: "Noto Serif", serif; font-weight: normal; }
+    body { margin: 0; background: var(--background); color: var(--secondary); line-height: 1.7; }
+    a { color: var(--secondary); }
+    a:hover { color: var(--primary); }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 28px 0 20px; border-bottom: 1px solid var(--border); }
+    h1 { margin: 0; font-size: 1.8rem; color: var(--primary); }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--primary); text-transform: uppercase; letter-spacing: .04em; }
+    section { padding: 24px 0; border-bottom: 1px solid var(--border); }
+    p { margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+    }
+    pre { padding: 12px 14px; overflow-x: auto; margin: 0; }
+    code { padding: 1px 6px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    li span { color: var(--muted); font-size: 14px; margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>slujb-api · API v1</h1>
+      <p class="muted">Partes móveis do Octoecos e do Menaion, em JSON estático.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Base URL</h2>
+      <pre id="base">carregando…</pre>
+      <p class="muted" style="margin-top:10px">Todos os endereços abaixo são relativos a essa base.</p>
+    </section>
+
+    <section>
+      <h2>Endereços</h2>
+      <ul id="lista"></ul>
+    </section>
+
+    <section>
+      <h2>Ver também</h2>
+      <p><a id="home" href="#">Página inicial, com guia de uso e busca</a></p>
+    </section>
+  </main>
+
+  <script>
+    // Esta página fica em /api/ e /api/v1/. A raiz do site é o que vem antes de "api".
+    const raiz = new URL(location.pathname.replace(/\/api(\/v1)?\/?(index\.html)?$/, "/"), location.href);
+    const BASE = new URL("api/v1/", raiz).href;
+
+    // Fontes ficam na raiz do site; o caminho depende de quantos níveis esta página tem.
+    const fontes = [["Medium", "normal"], ["Bold", "bold"]].map(([arq, peso]) =>
+      `@font-face { font-family: "Noto Serif"; src: url("${new URL(`fonts/NotoSerif-${arq}.ttf`, raiz).href}") format("truetype"); font-weight: ${peso}; }`
+    ).join("\n");
+    document.head.insertAdjacentHTML("beforeend", `<style>${fontes}</style>`);
+
+    document.getElementById("base").textContent = BASE;
+    document.getElementById("home").href = raiz.href;
+
+    const ENDERECOS = [
+      ["openapi.json", "especificação OpenAPI 3.0"],
+      ["indice.json", "fontes, coleções, ids e tons"],
+      ["troparios.json", "todos os tropários"],
+      ["kondakios.json", "todos os kondákions"],
+      ["dogmaticos.json", "todos os dogmáticos"],
+      ["octoecos/6.json", "tropário, kondákion e dogmática do tom 6 (exemplo)"],
+    ];
+
+    document.getElementById("lista").innerHTML = ENDERECOS.map(
+      ([caminho, desc]) => `<li><a href="${BASE}${caminho}"><code>${caminho}</code></a><span>${desc}</span></li>`
+    ).join("");
+  </script>
+</body>
+</html>

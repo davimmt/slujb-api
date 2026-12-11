@@ -1,0 +1,132 @@
+# Dogmáticos do slujba (src/data/dogmatica.json), convertidos em lote.
+# Chave = id, usado na URL: /api/v1/dogmaticos/{id}.json
+# fonte: 1 = octoecos, 2 = menaion.
+# versos: separados por // no original; cada bloco é uma lista de linhas (separadas por /).
+ressurrecional_t1:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 1
+  versos:
+  - - Louvemos a Virgem Maria,
+    - glória do mundo todo
+    - 'e portão para o céu, que nascida do homem deu à luz o Senhor:'
+    - e que, adorno dos fiéis, é cantada pelos coros angélicos.
+    - Pois ela foi mostrada como Céu e Templo da Divindade.
+    - Foi ela que, quebrando a parede da inimizade, anunciou a paz e abriu o Reino.
+    - Por isso com ela como âncora de nossa fé,
+    - nós, nascidos dela pelo Senhor, temos uma Defensora.
+    - Sede arrojados, vós povos de Deus, sede arrojados,
+  - - pois Ele, o Todo-Poderoso, derrotará vossos inimigos.
+ressurrecional_t2:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 2
+  versos:
+  - - A sombra da lei foi dissipada quando a graça chegou;
+    - pois como a sarça ardente não foi consumida,
+    - assim também, ó Virgem, Tu deste à luz
+    - e Virgem permaneceste.
+    - Em lugar de Pilar de Fogo, o Sol de justiça brilhou.
+    - Ao invés de Moisés, Cristo veio,
+  - - a Salvação de nossas almas.
+ressurrecional_t3:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 3
+  versos:
+  - - Como poderíamos refrear nossa imaginação,
+    - ó santificadíssima Virgem,
+    - sobre teu parto de Deus e homem em Um Só?
+    - Pois tu, sem mancha e que nunca conheceste homem,
+    - deste à luz, sem pai, um Filho na carne,
+    - gerado do Pai, sem mãe, antes de todos os tempos,
+    - que não sofreu mudança, confusão nem divisão,
+    - mas manteve totalmente o que é próprio para cada natureza;
+    - nossa Senhora, tu Virgem e Mãe,
+    - roga a Ele que salve as almas
+    - daqueles que com fé verdadeira
+  - - confessam ser tu a Mãe de Deus.
+ressurrecional_t4:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 4
+  versos:
+  - - O Profeta Davi, ancestral de Deus,
+    - por ti deu voz antecipadamente em salmos a teu respeito,
+    - 'para Ele Que em ti fez grandes coisas:'
+    - a Rainha fica à Tua mão direita.
+    - Pois Deus, Cujo gosto era tornar-Se encarnado em ti sem pai, te mostrou,
+    - Sua Mãe, ser a mediadora da vida,
+    - para que Ele pudesse renovar Sua imagem tornada corrupta pelas paixões;
+    - e tendo encontrado a ovelha que tinha se desgarrado por entre as montanhas e se perdido,
+    - Ele a pôs sobre os ombros e a levou para Seu Pai;
+    - e Cristo, que tem grande e rica misericórdia,
+    - de acordo com Sua vontade,
+    - uniu-a às hostes celestes,
+  - - e salvou o mundo, ó Mãe de Deus.
+ressurrecional_t5:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 5
+  versos:
+  - - 'No passado a imagem da Esposa inesposada foi inscrita no Mar Vermelho:'
+    - lá Moisés dividiu as águas;
+    - aqui, Gabriel foi o servo da maravilha.
+    - Então, Israel andou a pés secos na profundeza;
+    - enquanto agora, a Virgem deu à luz Cristo sem semente.
+    - Depois da passagem de Israel,
+    - o mar, como sempre, ficou intransponível.
+    - Depois do nascimento do Emanuel,
+    - a Virgem sem censura permaneceu incorrupta.
+    - Tu, ó Deus, Que agora és, foste sempre e apareceste como homem,
+  - - tem misericórdia de nós.
+ressurrecional_t6:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 6
+  versos:
+  - - Quem não te chamará de bendita, ó santificadíssima Virgem?
+    - Quem não cantará louvações a Ti para Teu parto
+    - que não foi de acordo com as leis da natureza.
+    - Pois o próprio Unigênito, fora do tempo,
+    - mostrou-se do Pai, e veio de Ti que és pura.
+    - E tendo inefavelmente tomado carne,
+    - Ele, Que por natureza é Deus,
+    - por nós veio, também por natureza, homem,
+    - não em duas pessoas divididas,
+    - mas é conhecido em duas naturezas sem confusão.
+    - Ó Tu, honorável e bendita,
+  - - implora a Ele por misericórdia para nossas almas.
+ressurrecional_t7:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 7
+  versos:
+  - - Tu, ó Mãe de Deus, fostes reconhecida
+    - como uma Mãe acima e além da natureza,
+    - ademais ainda permanecendo Virgem.
+    - Isso ultrapassa palavras e entendimento,
+    - e a maravilha de Teu dar à luz, nenhuma língua pode descrever.
+    - 'Gloriosíssimo, ó Virgem pura, foi o Teu conceber:'
+    - e além do alcance da mente, a maneira pela qual tivestes uma Criança.
+    - Pois quando Deus assim quer,
+    - a ordem da natureza é superada.
+    - Por isso, nós todos Te reconhecemos como a Mãe de Deus,
+    - 'e fervorosamente imploramos a Ti:'
+  - - suplica que nossas almas sejam salvas.
+ressurrecional_t8:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 8
+  versos:
+  - - Em Seu amor pela humanidade,
+    - o Rei do Céu apareceu na terra
+    - e habitou entre os homens.
+    - Pois Ele tomou carne de uma Virgem pura,
+    - e assim encarnado Ele veio dela.
+    - 'O filho Único é Ele:'
+    - duplo em natureza, mas não em pessoa.
+    - Proclamando-O perfeito homem e perfeito Deus
+    - de fato, nós confessamos Cristo nosso Deus.
+    - Roga a Ele, ó Mãe sem homem,
+  - - que tenha misericórdia de nossas almas.

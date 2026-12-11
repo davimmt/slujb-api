@@ -2,7 +2,7 @@
 
 API estática (OpenAPI 3.0) com as partes móveis de dois livros litúrgicos ortodoxos: o **Octoecos** (ciclo de oito tons) e o **Menaion** (festas e santos do ano). Serve para qualquer serviço que use esses textos (Divina Liturgia, Vésperas, Vigílias, Completas etc.). A API traz só os textos móveis, não a ordem do serviço.
 
-Hoje: tropários e kondakia. Depois: estiquerios, prokimenos, megalinários.
+Hoje: tropários e kondákions. Depois: estiquerios, prokimenos, megalinários.
 
 Não há servidor de aplicação. Os dados ficam em YAML, um script gera arquivos JSON, e o GitHub Pages publica esses arquivos. Só leitura.
 
@@ -20,7 +20,9 @@ Dockerfile, Makefile   # build e teste em container
 
 ## Endpoints de leitura
 
-Base: `https://davimmt.github.io/slujb-api/api/v1`
+Site: `https://davimmt.github.io/slujb-api/`. A página inicial (`/`) tem um guia de uso e uma busca de tropários e kondákions.
+
+Todos os endereços da API começam com `/api/v1/`, por exemplo `/api/v1/troparios/ressurrecional_t6.json`.
 
 ### Índice: o que pode ser pedido
 
@@ -34,20 +36,22 @@ Base: `https://davimmt.github.io/slujb-api/api/v1`
 | URL | Conteúdo |
 | --- | --- |
 | `/troparios.json` | todos os tropários, com o texto |
-| `/kondakios.json` | todos os kondakia, com o texto |
+| `/kondakios.json` | todos os kondákions, com o texto |
+| `/dogmaticos.json` | todos os dogmáticos, com o texto |
 
 ### Um item
 
 | URL | Conteúdo |
 | --- | --- |
-| `/troparios/{id}.json` | um tropário, ex.: `d6.json`, `terremoto.json` |
-| `/kondakios/{id}.json` | um kondakion, ex.: `d6.json`, `demetrio.json` |
+| `/troparios/{id}.json` | um tropário, ex.: `ressurrecional_t6.json`, `terremoto.json` |
+| `/kondakios/{id}.json` | um kondákion, ex.: `ressurrecional_t6.json`, `demetrio.json` |
+| `/dogmaticos/{id}.json` | um dogmático, ex.: `ressurrecional_t6.json` |
 
 ### Por tom (octoecos)
 
 | URL | Conteúdo |
 | --- | --- |
-| `/octoecos/{tom}.json` | partes móveis do tom, de 1 a 8: tropário e kondakion `dN` |
+| `/octoecos/{tom}.json` | partes móveis do tom, de 1 a 8: tropário, kondákion e dogmática `ressurrecional_tN` (campos `tropario`, `kondakio`, `dogmatica`) |
 
 ### Como descobrir os ids
 
@@ -61,10 +65,10 @@ Cada entrada de `itens` traz a `url` do item completo. Por exemplo, para o tom 6
 
 ### Formato da resposta
 
-Um hino (tropário ou kondakion) tem a forma (exemplo abreviado, `versos` tem menos linhas que o original):
+Um hino (tropário ou kondákion) tem a forma (exemplo abreviado, `versos` tem menos linhas que o original):
 
 ```json
-{"id":"d6","fonte":1,"titulo":"Ressurrecional","tom":6,"versos":[["Acima do Teu túmulo","estavam os Poderes angélicos,"],["Ó Senhor, ressuscitado dentre os mortos, glória a Ti!"]]}
+{"id":"ressurrecional_t6","fonte":1,"titulo":"Ressurrecional","tom":6,"versos":[["Acima do Teu túmulo","estavam os Poderes angélicos,"],["Ó Senhor, ressuscitado dentre os mortos, glória a Ti!"]]}
 ```
 
 - `fonte`: inteiro. `1` = Octoecos (ciclo por tom), `2` = Menaion (festas e santos). O mapeamento completo vem em `fontes` no `/indice.json`.
@@ -88,8 +92,8 @@ Com o container no ar, por exemplo:
 
 ```sh
 curl http://localhost:8080/api/v1/indice.json
-curl http://localhost:8080/api/v1/troparios/d6.json
-curl http://localhost:8080/api/v1/kondakios/d6.json
+curl http://localhost:8080/api/v1/troparios/ressurrecional_t6.json
+curl http://localhost:8080/api/v1/kondakios/ressurrecional_t6.json
 curl http://localhost:8080/api/v1/octoecos/6.json
 ```
 
