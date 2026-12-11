@@ -43,9 +43,11 @@ jobs:
           BASE_URL=http://localhost:8080 npm run smoke
 
       - name: Configurar Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Enviar artefato
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
