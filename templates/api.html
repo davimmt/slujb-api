@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>slujb-api · API v1</title>
-  <link rel="icon" href="data:," />
+  <link id="icone" rel="icon" />
   <style>
     :root {
       --background: #140b07; --surface: #1c130a; --primary: #b91c1c;
@@ -12,7 +12,7 @@
       --border: rgb(180 140 70 / 0.18);
     }
     * { box-sizing: border-box; font-family: "Noto Serif", serif; font-weight: normal; }
-    body { margin: 0; background: var(--background); color: var(--secondary); line-height: 1.7; }
+    body { margin: 0; background: var(--background); color: var(--secondary); line-height: 1.7; font-size: 17px; }
     a { color: var(--secondary); }
     a:hover { color: var(--primary); }
     .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
@@ -20,42 +20,75 @@
     h1 { margin: 0; font-size: 1.8rem; color: var(--primary); }
     h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--primary); text-transform: uppercase; letter-spacing: .04em; }
     section { padding: 24px 0; border-bottom: 1px solid var(--border); }
-    p { margin: 0 0 10px; }
-    .muted { color: var(--muted); font-size: 14px; }
-    pre, code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px;
+    section:last-of-type { border-bottom: 0; }
+    p { margin: 0 0 12px; }
+    small, .muted { color: var(--muted); font-size: 14px; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
       background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
     }
+    code { padding: 1px 6px; color: var(--secondary); }
     pre { padding: 12px 14px; overflow-x: auto; margin: 0; }
-    code { padding: 1px 6px; }
-    ul { list-style: none; padding: 0; margin: 0; }
-    li { padding: 6px 0; border-bottom: 1px solid var(--border); }
-    li span { color: var(--muted); font-size: 14px; margin-left: 10px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .18em; }
+
+    /* abas de exemplo */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+    .tabs button {
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      padding: 6px 14px; border-radius: 6px 6px 0 0; font-size: 13px; cursor: pointer;
+    }
+    .tabs button:hover { color: var(--secondary); }
+    .tabs button[aria-selected="true"] {
+      color: var(--primary); border-color: rgb(185 28 28 / 0.5); background: var(--surface);
+    }
+    .codebox { position: relative; }
+    #copy {
+      position: absolute; top: 8px; right: 8px;
+      border: 1px solid var(--border); background: var(--background); color: var(--muted);
+      padding: 4px 10px; border-radius: 5px; font-size: 14px; line-height: 1.2; cursor: pointer;
+    }
+    #copy:hover { color: var(--secondary); }
+    #copy.ok { color: var(--secondary); border-color: rgb(185 28 28 / 0.5); }
+    #code { margin: 0 0 4px; white-space: pre; border-radius: 0 6px 6px 6px; line-height: 1.5; }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
       <h1>slujb-api · API v1</h1>
-      <p class="muted">Partes móveis do Octoecos e do Menaion, em JSON estático.</p>
+      <p class="muted">Partes móveis do Octoecos e do Menaion, em JSON estático. Só leitura.</p>
     </div>
   </header>
 
   <main class="wrap">
     <section>
-      <h2>Base URL</h2>
-      <pre id="base">carregando…</pre>
-      <p class="muted" style="margin-top:10px">Todos os endereços abaixo são relativos a essa base.</p>
-    </section>
+      <h2>Como usar</h2>
+      <p>
+        Não há parâmetros: cada URL é um arquivo JSON. Para descobrir o que existe, comece pelo
+        <code>indice.json</code>.
+      </p>
+      <p class="muted">Base URL: <code id="base">carregando…</code></p>
+      <table>
+        <thead>
+          <tr><th>Endereço</th><th>Conteúdo</th></tr>
+        </thead>
+        <tbody id="endpoints"></tbody>
+      </table>
 
-    <section>
-      <h2>Endereços</h2>
-      <ul id="lista"></ul>
+      <p style="margin-top:22px"><small>Exemplo: partes do Octoecos do tom 6</small></p>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="codebox">
+        <button id="copy" type="button" title="Copiar" aria-label="Copiar exemplo">📋︎</button>
+        <pre id="code"></pre>
+      </div>
     </section>
 
     <section>
       <h2>Ver também</h2>
-      <p><a id="home" href="#">Página inicial, com guia de uso e busca</a></p>
+      <p><a id="home" href="#">Página inicial, com a busca de hinos</a></p>
     </section>
   </main>
 
@@ -70,23 +103,143 @@
     ).join("\n");
     document.head.insertAdjacentHTML("beforeend", `<style>${fontes}</style>`);
 
+    document.getElementById("icone").href = new URL("favicon.jpg", raiz).href;
     document.getElementById("base").textContent = BASE;
     document.getElementById("home").href = raiz.href;
 
-    const ENDERECOS = [
-      ["openapi.json", "especificação OpenAPI 3.0"],
-      ["indice.json", "fontes, coleções, ids e tons"],
-      ["versao.json", "hash dos dados, para saber se algo mudou"],
-      ["tudo.json", "todas as coleções num arquivo (para cache)"],
-      ["troparios.json", "todos os tropários"],
-      ["kondakios.json", "todos os kondákions"],
-      ["dogmaticos.json", "todos os dogmáticos"],
-      ["octoecos/6.json", "tropário, kondákion e dogmática do tom 6 (exemplo)"],
+    /* ---------- endereços ---------- */
+
+    const ENDPOINTS = [
+      ["indice.json", "Índice: fontes, coleções, ids e tons disponíveis"],
+      ["versao.json", "Hash dos dados: muda só quando algum texto muda"],
+      ["tudo.json", "Todas as coleções num arquivo, com a mesma versão (para cache)"],
+      ["troparios.json", "Todos os tropários, com o texto"],
+      ["troparios/{id}.json", "Um tropário, ex.: ressurrecional_t6.json"],
+      ["kondakios.json", "Todos os kondákions, com o texto"],
+      ["kondakios/{id}.json", "Um kondákion, ex.: demetrio.json"],
+      ["dogmaticos.json", "Todos os dogmáticos, com o texto"],
+      ["dogmaticos/{id}.json", "Um dogmático, ex.: ressurrecional_t6.json"],
+      ["octoecos/{tom}.json", "Tropário, kondákion e dogmática do tom (1 a 8)"],
+      ["openapi.json", "Especificação OpenAPI 3.0"],
     ];
 
-    document.getElementById("lista").innerHTML = ENDERECOS.map(
-      ([caminho, desc]) => `<li><a href="${BASE}${caminho}"><code>${caminho}</code></a><span>${desc}</span></li>`
+    document.getElementById("endpoints").innerHTML = ENDPOINTS.map(
+      ([path, desc]) => `<tr><td><a href="${BASE}${path}"><code>${path}</code></a></td><td>${desc}</td></tr>`
     ).join("");
+
+    /* ---------- exemplos com abas ---------- */
+
+    const EXEMPLO_URL = () => `${BASE}octoecos/6.json`;
+
+    const EXEMPLOS = {
+      "cURL": () => `curl -s "${EXEMPLO_URL()}"
+
+# tropário específico: tom 1 do domingo
+curl -s ${BASE}troparios/ressurrecional_t1.json`,
+
+      "Python": () => `import json
+import urllib.request
+
+url = "${EXEMPLO_URL()}"
+with urllib.request.urlopen(url) as r:
+    octoecos = json.load(r)
+
+print(octoecos["tropario"]["titulo"], octoecos["tom"])
+print(octoecos["tropario"]["versos"][0])`,
+
+      "JS": () => `const r = await fetch("${EXEMPLO_URL()}");
+const octoecos = await r.json();
+
+console.log(octoecos.tropario.titulo, octoecos.tom);
+console.log(octoecos.tropario.versos[0]);`,
+
+      "Go": () => `package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+)
+
+type Octoecos struct {
+	Tom      int \`json:"tom"\`
+	Tropario struct {
+		Titulo string     \`json:"titulo"\`
+		Versos [][]string \`json:"versos"\`
+	} \`json:"tropario"\`
+}
+
+func main() {
+	resp, err := http.Get("${EXEMPLO_URL()}")
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	var octoecos Octoecos
+	if err := json.NewDecoder(resp.Body).Decode(&octoecos); err != nil {
+		panic(err)
+	}
+	fmt.Println(octoecos.Tropario.Titulo, octoecos.Tom)
+}`,
+
+      "Java": () => `import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Octoecos {
+    public static void main(String[] args) throws Exception {
+        var req = HttpRequest.newBuilder(URI.create("${EXEMPLO_URL()}")).build();
+        var resp = HttpClient.newHttpClient()
+                .send(req, HttpResponse.BodyHandlers.ofString());
+
+        // JSON bruto; use Jackson ou Gson para ler os campos
+        System.out.println(resp.body());
+    }
+}`,
+    };
+
+    const tabs = document.getElementById("tabs");
+    const code = document.getElementById("code");
+    tabs.innerHTML = Object.keys(EXEMPLOS)
+      .map((lang, i) => `<button role="tab" aria-selected="${i === 0}" data-lang="${lang}">${lang}</button>`)
+      .join("");
+
+    function mostrarExemplo(lang) {
+      code.textContent = EXEMPLOS[lang]();
+      tabs.querySelectorAll("button").forEach((b) =>
+        b.setAttribute("aria-selected", String(b.dataset.lang === lang))
+      );
+    }
+
+    tabs.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-lang]");
+      if (b) mostrarExemplo(b.dataset.lang);
+    });
+    mostrarExemplo("cURL");
+
+    const copyBtn = document.getElementById("copy");
+    copyBtn.addEventListener("click", async () => {
+      const texto = code.textContent;
+      try {
+        await navigator.clipboard.writeText(texto);
+      } catch {
+        // navegadores sem clipboard API (ou sem contexto seguro): usa seleção
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      copyBtn.textContent = "✓";
+      copyBtn.classList.add("ok");
+      setTimeout(() => {
+        copyBtn.textContent = "📋︎";
+        copyBtn.classList.remove("ok");
+      }, 1500);
+    });
   </script>
 </body>
 </html>
