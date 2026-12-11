@@ -1,0 +1,17 @@
+{
+  "name": "slujb-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API estática (OpenAPI 3.0) com as partes móveis do Octoecos e do Menaion, servida pelo GitHub Pages",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs dist 8080",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@apidevtools/swagger-parser": "^10.1.0",
+    "ajv": "^8.17.1",
+    "yaml": "^2.6.1"
+  }
+}

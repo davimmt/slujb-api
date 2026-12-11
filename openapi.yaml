@@ -1,0 +1,285 @@
+openapi: 3.0.3
+info:
+  title: slujb-api
+  version: 0.1.0
+  description: |
+    API somente leitura com as partes móveis dos dois livros litúrgicos
+    principais: o Octoecos (ciclo de oito tons) e o Menaion (festas e santos).
+    Vale para qualquer serviço (Divina Liturgia, Vésperas, Vigílias, Completas
+    etc.): a API traz só os textos móveis, não a ordem do serviço.
+    Hoje: tropários e kondakia. Depois: estiquerios, prokimenos, megalinários.
+
+    Não há processamento no servidor. Cada URL corresponde a um arquivo JSON
+    gerado a partir de `data/*.yaml` pelo script de build e publicado pelo
+    GitHub Pages. Cada resposta 404 é a página padrão do GitHub Pages.
+servers:
+  - url: https://davimmt.github.io/slujb-api/api/v1
+    description: GitHub Pages
+
+tags:
+  - name: Índice
+    description: Lista do que pode ser pedido à API.
+  - name: Tropários
+    description: Tropários do Octoecos (`dN`) e do Menaion (festas e santos).
+  - name: Kondakios
+    description: Kondakia do Octoecos (`dN`) e do Menaion.
+  - name: Octoecos
+    description: Partes móveis do Octoecos agrupadas por tom.
+
+paths:
+  /indice.json:
+    get:
+      tags: [Índice]
+      operationId: obterIndice
+      summary: Lista as coleções e os ids disponíveis
+      description: |
+        Ponto de partida para descobrir o que pode ser pedido: cada coleção com
+        o total de itens e um resumo de cada um (com a URL), e os tons do Octoecos.
+      responses:
+        '200':
+          description: Índice geral.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Indice'
+
+  /troparios.json:
+    get:
+      tags: [Tropários]
+      operationId: listarTroparios
+      summary: Lista todos os tropários
+      responses:
+        '200':
+          description: Lista de tropários.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tropario'
+
+  /troparios/{id}.json:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Tropários]
+      operationId: obterTropario
+      summary: Obtém um tropário pelo id
+      responses:
+        '200':
+          description: Tropário.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tropario'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+
+  /kondakios.json:
+    get:
+      tags: [Kondakios]
+      operationId: listarKondakios
+      summary: Lista todos os kondakia
+      responses:
+        '200':
+          description: Lista de kondakia.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Kondakio'
+
+  /kondakios/{id}.json:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Kondakios]
+      operationId: obterKondakio
+      summary: Obtém um kondakion pelo id
+      responses:
+        '200':
+          description: Kondakion.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Kondakio'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+
+  /octoecos/{tom}.json:
+    parameters:
+      - name: tom
+        in: path
+        required: true
+        description: Tom do Octoecos (1 a 8).
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 8
+    get:
+      tags: [Octoecos]
+      operationId: obterOctoecos
+      summary: Partes móveis do Octoecos para um tom
+      description: |
+        Junta, para o tom informado, as partes de id `dN` (N = tom) disponíveis
+        em cada coleção. Campos ausentes significam que a coleção ainda não
+        tem o item correspondente.
+      responses:
+        '200':
+          description: Partes móveis do tom.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Octoecos'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      description: Identificador estável do item, usado na URL.
+      schema:
+        type: string
+        pattern: '^[a-z0-9][a-z0-9_-]*$'
+
+  responses:
+    NaoEncontrado:
+      description: Nenhum item com esse id ou tom (404 padrão do GitHub Pages).
+
+  schemas:
+    Hino:
+      type: object
+      description: |
+        Texto de um hino litúrgico (tropário, kondakion). `versos` preserva as pausas do texto
+        original: cada bloco corresponde a um trecho separado por `//`, e cada
+        linha dentro dele corresponde a um trecho separado por `/`.
+      required: [id, fonte, titulo, tom, versos]
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: '^[a-z0-9][a-z0-9_-]*$'
+          description: Identificador estável, igual à chave no arquivo YAML.
+        fonte:
+          type: integer
+          enum: [1, 2]
+          description: Livro-fonte. 1 = Octoecos (ciclo por tom); 2 = Menaion (festas e santos). Mapeamento completo em `/indice.json`.
+        titulo:
+          type: string
+          minLength: 1
+          description: Título exibido antes do texto, por exemplo "Ressurrecional".
+        tom:
+          type: integer
+          minimum: 1
+          maximum: 8
+        versos:
+          type: array
+          minItems: 1
+          items:
+            type: array
+            minItems: 1
+            items:
+              type: string
+              minLength: 1
+
+    Tropario:
+      description: Tropário do Octoecos ou do Menaion.
+      allOf:
+        - $ref: '#/components/schemas/Hino'
+
+    Kondakio:
+      description: Kondakion do Octoecos ou do Menaion.
+      allOf:
+        - $ref: '#/components/schemas/Hino'
+
+    ItemIndice:
+      type: object
+      description: Resumo de um item, sem o texto. Use `url` para obter o item completo.
+      required: [id, url, titulo, tom, fonte]
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+          description: Caminho do item completo, relativo ao domínio do Pages.
+        titulo:
+          type: string
+        tom:
+          type: integer
+          minimum: 1
+          maximum: 8
+        fonte:
+          type: integer
+          enum: [1, 2]
+          description: 1 = Octoecos; 2 = Menaion.
+
+    IndiceColecao:
+      type: object
+      description: "Uma coleção (ex.: troparios) com todos os seus itens resumidos."
+      required: [nome, url, total, itens]
+      additionalProperties: false
+      properties:
+        nome:
+          type: string
+          description: Nome da coleção, igual ao arquivo em data/.
+        url:
+          type: string
+          description: Lista completa da coleção.
+        total:
+          type: integer
+          minimum: 0
+        itens:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemIndice'
+
+    Indice:
+      type: object
+      required: [fontes, colecoes, octoecos]
+      additionalProperties: false
+      properties:
+        fontes:
+          type: object
+          description: "Legenda do campo `fonte`: código -> nome do livro. Ex.: {\"1\": \"octoecos\"}."
+          additionalProperties:
+            type: string
+            enum: [octoecos, menaion]
+        colecoes:
+          type: array
+          items:
+            $ref: '#/components/schemas/IndiceColecao'
+        octoecos:
+          type: object
+          description: Tons do Octoecos disponíveis e o modelo da URL.
+          required: [url, tons]
+          additionalProperties: false
+          properties:
+            url:
+              type: string
+              description: Modelo da URL, com `{tom}` no lugar do número do tom.
+            tons:
+              type: array
+              items:
+                type: integer
+                minimum: 1
+                maximum: 8
+
+    Octoecos:
+      type: object
+      description: Partes móveis do Octoecos para um tom.
+      required: [tom]
+      additionalProperties: false
+      properties:
+        tom:
+          type: integer
+          minimum: 1
+          maximum: 8
+        tropario:
+          $ref: '#/components/schemas/Tropario'
+        kondakio:
+          $ref: '#/components/schemas/Kondakio'

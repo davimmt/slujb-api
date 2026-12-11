@@ -1,0 +1,442 @@
+# Tropários do slujba (src/data/troparios.json), convertidos em lote.
+# Chave = id, usado na URL: /api/v1/troparios/{id}.json
+# fonte: 1 = octoecos, 2 = menaion.
+# versos: separados por // no original; cada bloco é uma lista de linhas (separadas por /).
+d1:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 1
+  versos:
+  - - Estando a pedra do túmulo selada pelos judeus,
+    - e o Teu puríssimo Corpo guardado pelos soldados,
+    - Tu ressuscitaste ao terceiro dia, ó Salvador nosso,
+    - dando a vida ao mundo.
+    - Por isso, ó Autor da Vida,
+    - 'os Poderes celestes Te aclamaram, dizendo:'
+    - “Glória à Tua Ressurreição, ó Cristo!
+    - Glória à Tua Realeza!
+    - Glória à Tua Providência,
+  - - ó Amigo do homem“.
+d2:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 2
+  versos:
+  - - Ó Vida Imortal, sofrendo a morte,
+    - esmagaste o Inferno com o fulgor de Tua Divindade.
+    - E quando fizeste erguer os mortos das profundezas da terra,
+    - 'todos os Poderes celestes Te aclamaram, dizendo:'
+  - - “Glória a Ti, ó Cristo nosso Deus e Autor da Vida!”
+d3:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 3
+  versos:
+  - - Alegrem-se os Céus
+    - e exulte a terra,
+    - pois o Senhor mostrou a força de Seu braço,
+    - vencendo a morte pela morte.
+    - Ele que é o Primogênito dentre os mortos
+    - arrancou-nos das profundezas do Inferno,
+    - e concedeu ao mundo
+  - - a Sua infinita misericórdia.
+d4:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 4
+  versos:
+  - - As santas mulheres discípulas do Senhor,
+    - recebendo do Anjo a boa-nova da Ressurreição,
+    - correram gloriando-se,
+    - 'para anunciar aos Apóstolos:'
+    - “A morte está vencida!
+    - Pois Cristo, nosso Deus, ressuscitou
+  - - e concedeu ao mundo a Sua infinita misericórdia!”
+d5:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 5
+  versos:
+  - - Fiéis, cantemos e adoremos o Verbo
+    - coeterno ao Pai e ao Espírito,
+    - nascido para nossa salvação da sempre Virgem Maria,
+    - pois Ele aceitou livremente
+    - sofrer a morte na Cruz
+    - para dar a vida a todos os mortos,
+  - - pela Sua gloriosa Ressurreição.
+d6:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 6
+  versos:
+  - - Acima do Teu túmulo
+    - estavam os Poderes angélicos,
+    - os guardas como mortos
+    - e Madalena, de pé, diante do Sepulcro
+    - procurava o Teu puríssimo Corpo.
+    - Tu despojaste o Inferno, sem seres por ele atingido,
+    - foste ao encontro da Virgem dando-nos a vida.
+  - - Ó Senhor, ressuscitado dentre os mortos, glória a Ti!
+d7:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 7
+  versos:
+  - - Pela Cruz destruíste a morte
+    - e abriste o Paraíso ao Ladrão.
+    - Converteste em alegria a lamentação das Miróforas
+    - e ordenaste aos Apóstolos
+    - anunciar que Tu ressuscitaste, ó Cristo nosso Deus,
+    - concedendo ao mundo
+  - - a Tua grande misericórdia.
+d8:
+  fonte: 1
+  titulo: Ressurrecional
+  tom: 8
+  versos:
+  - - Tu desceste do alto dos Céus, ó Deus misericordioso,
+    - e aceitaste estar sepultado durante três dias,
+    - a fim de nos libertares de nossas paixões.
+  - - Glória a Ti, Senhor, nossa Vida e nossa Ressurreição!
+zinaida_filonila:
+  fonte: 2
+  titulo: às Santas Mártires Zinaída e Filonila
+  tom: 4
+  versos:
+  - - Tendo concluído o vosso tempo e guardado a Fé até o fim,
+    - pelo martírio fostes conduzidas a Cristo, o Cordeiro e o Pastor,
+    - como ovelhas dotadas de razão.
+    - Assim, com a alma rejubilando, magnificamos a Cristo
+    - celebrando hoje a vossa memória,
+    - ó maravilhosas médicas
+  - - Zinaída e Filonila.
+zinaida:
+  fonte: 2
+  titulo: à Santa Mártir Zinaída
+  tom: 4
+  versos:
+  - - 'Tua ovelha Zinaída, ó Jesus, clama a Ti com alta voz:'
+    - Te amo e busco sofrer por Ti, meu Esposo,
+    - e crucifico-me e enterro-me por Teu batismo,
+    - e padeço por amor a Ti.
+    - Para reinar em Ti também morro por Ti,
+    - 'para que viva Contigo:'
+    - recebe-me como um sacrifício imaculado,
+    - com amor me ofereço em sacrifício a Ti.
+    - Pelas Tuas orações, ó Misericordioso,
+  - - salva as nossas almas.
+jonas_moscou:
+  fonte: 2
+  titulo: a São Jonas, Hierarca Metropolitano de Moscou
+  tom: 4
+  versos:
+  - - Tendo-te dedicado totalmente ao Senhor desde a tua juventude,
+    - tornaste-te um modelo de virtude na oração, nos trabalhos e no jejum;
+    - por isso, contemplando o teu bom propósito,
+    - Deus nomeou-te hierarca e pastor da Sua Igreja;
+    - e, por esta causa,
+    - o teu precioso corpo foi preservado íntegro e incorrupto após o teu repouso.
+    - Ó santo hierarca Jonas,
+  - - roga a Cristo Deus que salve as nossas almas.
+macario_grande:
+  fonte: 2
+  titulo: a São Macário, o Grande
+  tom: 1
+  versos:
+  - - Como cidadão do deserto, um anjo na carne e um realizador de milagres
+    - manifestaste-te, ó nosso teóforo pai Macário;
+    - pelo jejum, pela vigília e pela oração, recebeste os dons celestiais,
+    - e curas os enfermos e as almas daqueles que recorrem a ti com fé.
+    - Glória Aquele que te deu a força!
+    - Glória Aquele que te coroou!
+  - - Glória Aquele que realiza curas para todos por meio de ti!
+eusebio_samosata:
+  fonte: 2
+  titulo: ao Santo Hieromártir Eusébio, Bispo de Samósata
+  tom: 4
+  versos:
+  - - Compartilhando os caminhos dos Apóstolos,
+    - foste um sucessor no seu trono.
+    - Pela prática da virtude, encontraste o caminho da divina contemplação
+    - ó inspirado por Deus.
+    - Ensinando, sem erro, a palavra da verdade,
+    - defendeste a Fé até o derramamento do teu sangue.
+    - Ó Hieromártir Eusébio,
+  - - intercede junto a Cristo Deus pela salvação de nossas almas.
+pedro_paulo:
+  fonte: 2
+  titulo: aos Santos Apóstolos Pedro e Paulo
+  tom: 4
+  versos:
+  - - Príncipes dos Apóstolos e doutores do Universo,
+    - intercedei junto ao Mestre de Tudo
+  - - para que Ele conceda a paz ao mundo e a salvação de nossas almas.
+padres_primeiros_concilios:
+  fonte: 2
+  titulo: aos Santos Padres dos Seis Primeiros Concílios Ecumênicos
+  tom: 8
+  versos:
+  - - Tu és sumamente glorificado, ó Cristo nosso Deus,
+    - que estabeleceste nossos santos pais como estrelas luminosas sobre a terra,
+    - e através deles nos conduziste à verdadeira Fé.
+  - - Ó Misericordiosíssimo, glória a Ti.
+serafim_sarov:
+  fonte: 2
+  titulo: a São Serafim de Sarov
+  tom: 4
+  versos:
+  - - Desde a tua juventude tu amaste Cristo, ó bendito;
+    - e incendiado pelo desejo de servir somente a Ele, tu lutaste no deserto em orações e trabalhos incessantes;
+    - e, adquirindo o amor de Cristo, com compunção de coração, tu foste visto como o amado favorito da
+      Mãe de Deus.
+    - 'Por isso, nós clamamos a ti:'
+  - - por tuas súplicas, salva-nos, ó venerável Pai!
+profeta_elias:
+  fonte: 2
+  titulo: ao Santo e Glorioso Profeta Elias
+  tom: 4
+  versos:
+  - - Anjo encarnado, cume dos profetas,
+    - precursor da vinda de Cristo,
+    - o glorioso Elias enviou do alto a graça a Eliseu,
+    - ele afasta as enfermidades e purifica os leprosos.
+  - - Por isso, ele derrama curas sobre aqueles que o honram.
+panteleimon:
+  fonte: 2
+  titulo: ao Santo e Grande Mártir Curador Panteleimon
+  tom: 3
+  versos:
+  - - Ó santo portador da paixão e curador Panteleimon,
+    - intercede junto ao Deus misericordioso
+    - para que Ele conceda às nossas almas
+  - - o perdão de nossos pecados.
+santos_padres:
+  fonte: 2
+  titulo: a Santos Padres
+  tom: 4
+  versos:
+  - - Ó Senhor Deus de nossos pais,
+    - que sempre nos trata com ternura,
+    - não afaste de nós a Tua misericórdia,
+    - mas pelas suas intercessões
+  - - guia nossa vida em paz.
+elevacao_da_cruz:
+  fonte: 2
+  titulo: da Elevação da Preciosa e Vivificante Cruz do Senhor
+  tom: 1
+  versos:
+  - - Salva, Senhor, o Teu povo
+    - e abençoa a Tua herança;
+    - concede aos Cristãos Ortodoxos a vitória sobre os seus adversários
+    - e pela Tua Cruz
+  - - protege as nossas cidades.
+contemplado_ressurreicao:
+  fonte: 2
+  titulo: Pascal
+  tom: 6
+  versos:
+  - - Tendo contemplado a Ressurreição de Cristo
+    - adoremos o Santo Senhor Jesus, o único sem pecado.
+    - Nós veneramos a Tua Cruz, ó Cristo,
+    - e cantamos e glorificamos a Tua Santa Ressurreição.
+    - Pois Tu és o nosso Deus e não conhecemos outro senão a Ti;
+    - proclamamos o Teu Nome.
+    - Vinde, todos os fiéis,
+    - veneremos a Santa Ressurreição de Cristo.
+    - Eis que pela Cruz chegou alegria em todo o mundo.
+    - Sempre bendizendo o Senhor,
+    - nós cantamos a Sua Ressurreição.
+    - Pois, tendo sofrido a crucificação,
+    - pela morte destruiu a morte.
+rei_dos_ceus:
+  fonte: 2
+  titulo: ao Espírito Santo
+  tom: 6
+  versos:
+  - - Rei dos Céus, Consolador,
+    - Espírito de Verdade,
+    - Tu que estás presente em tudo e enches tudo,
+    - Tesouro de bens e Doador da vida,
+    - vem e habita em nós;
+    - purifica-nos de toda mácula
+    - e salva, ó Bondoso,
+  - - as nossas almas.
+apresentacao_mae_de_deus:
+  fonte: 2
+  titulo: da Apresentação da Mãe de Deus ao Templo de Jerusalém
+  tom: 4
+  versos:
+  - - Hoje é o prólogo da benevolência de Deus
+    - e a proclamação antecipada da salvação dos homens.
+    - No templo de Deus a Virgem é apresentada
+    - para anunciar a todos os homens a vinda do Cristo.
+    - 'Em sua honra nós também com plena voz cantamos-lhe:'
+  - - rejubila-te, ó Virgem, em quem se realiza o plano do Criador.
+transfiguracao:
+  fonte: 2
+  titulo: da Transfiguração do Senhor
+  tom: 7
+  versos:
+  - - Ó Cristo, nosso Deus,
+    - Tu foste transfigurado sobre o monte,
+    - mostrando aos Teus discípulos a Tua glória,
+    - tanto quanto lhes era possível contemplá-la;
+    - faz brilhar também sobre nós a Tua Luz Eterna,
+    - pelas orações da Mãe de Deus.
+  - - Ó Doador da Luz, glória a Ti.
+lourenco:
+  fonte: 2
+  titulo: ao Santo Mártir e Arquidiácono Lourenço
+  tom: 4
+  versos:
+  - - Em seus sofrimentos, ó Senhor,
+    - o Teu mártir Lourenço recebeu de Ti, nosso Deus, uma coroa incorruptível;
+    - pois, revestido da Tua força,
+    - ele desprezou os seus tormentos e esmagou a frágil audácia dos demônios.
+  - - Pelas suas súplicas, salva as nossas almas.
+pentecostes:
+  fonte: 2
+  titulo: do Domingo de Pentecostes
+  tom: 8
+  versos:
+  - - Bendito sejas Tu, ó Cristo nosso Deus, que fizeste sábios os pescadores, enviando-lhes o Espírito
+      Santo e por eles conquistando o mundo todo.
+  - - Ó Amigo do homem, glória a Ti!
+dormicao:
+  fonte: 2
+  titulo: da Dormição da Santíssima Mãe de Deus
+  tom: 1
+  versos:
+  - - Ao dar à luz, preservaste a virgindade, na Tua Dormição,
+    - e não abandonaste o mundo, ó Mãe de Deus.
+    - Tu foste transferida para a vida sendo a Mãe da Vida
+    - e, pelas Tuas orações,
+  - - resgatas as nossas almas da morte.
+domingo_de_ramos:
+  fonte: 2
+  titulo: do Domingo de Ramos
+  tom: 1
+  versos:
+  - - 'Confirmando a Ressurreição universal, ressuscitaste Lázaro dos mortos antes da Tua paixão, Ó Cristo
+      Deus. Como as crianças com os ramos da vitória, cantamos a Ti, Vencedor da morte: Hosana nas alturas,
+      bendito o que vem em nome do Senhor.'
+ascensao:
+  fonte: 2
+  titulo: da Ascensão do Senhor
+  tom: 4
+  versos:
+  - - Tu foste elevado em glória, ó Cristo nosso Deus, enchendo de alegria Teus discípulos com a promessa
+      do Espírito Santo e confirmando-os, pois Tu és o Filho de Deus e Salvador do mundo.
+encontro_do_senhor:
+  fonte: 2
+  titulo: do Encontro do Senhor
+  tom: 1
+  versos:
+  - - Alegra-te, cheia de graça, Ó Virgem Mãe de Deus, pois de Ti levantou-Se o Sol de Justiça, Cristo
+      nosso Deus, iluminando aqueles que estão nas trevas. Alegra-te também, justo Ancião, que recebeste
+      em teus braços o Redentor de nossas almas, que nos concede a Ressurreição.
+anunciacao:
+  fonte: 2
+  titulo: da Anunciação da Santíssima Mãe de Deus
+  tom: 4
+  versos:
+  - - 'É hoje o começo da nossa salvação e a manifestação do mistério eterno. O Filho de Deus torna-Se
+      Filho da Virgem e Gabriel anuncia a boa nova da graça. Por isso, cantamos com ele à Mãe de Deus:
+      "Alegra-te, ó cheia de graça, o Senhor está contigo."'
+natividade:
+  fonte: 2
+  titulo: da Natividade de Nosso Senhor Deus e Salvador Jesus Cristo
+  tom: 4
+  versos:
+  - - O Teu nascimento, ó Cristo nosso Deus, fez brilhar no mundo a luz do conhecimento. Nela os adoradores
+      dos astros aprenderam de um astro a adorar-Te, Sol de Justiça, e a reconhecer-Te como o Oriente
+      vindo do alto. Senhor, glória a Ti.
+teofania:
+  fonte: 2
+  titulo: da Teofania de Nosso Senhor Deus e Salvador Jesus Cristo
+  tom: 1
+  versos:
+  - - Senhor, em Teu Batismo no Jordão foi revelada a adoração à Trindade, pois a voz de Deus Pai deu
+      testemunho de Ti, chamando-Te Filho Bem-amado e o Espírito, sob a forma de pomba, confirmou estas
+      palavras. Ó Cristo Deus, que manifestou-Se e iluminaste o mundo, glória a Ti!
+natividade_mae_de_deus:
+  fonte: 2
+  titulo: da Natividade da Santíssima Mãe de Deus
+  tom: 4
+  versos:
+  - - 'O Teu Nascimento, ó Virgem Mãe de Deus, proclama alegria ao universo inteiro: pois de Ti se levantou
+      o Sol de Justiça, Cristo nosso Deus, e anulando a maldição e concede-nos a benção, e aniquilando
+      a morte, concede-nos a vida eterna.'
+eutiquio:
+  fonte: 2
+  titulo: ao Santo Hieromártir Eutíquio
+  tom: 4
+  versos:
+  - - Compartilhando os caminhos dos Apóstolos,
+    - foste um sucessor no seu trono.
+    - Pela prática da virtude, encontraste o caminho da divina contemplação,
+    - ó inspirado por Deus.
+    - Ensinando, sem erro, a palavra da verdade,
+    - defendeste a Fé até o derramamento do teu sangue.
+    - Ó Hieromártir Eutíquio,
+  - - intercede junto a Cristo Deus pela salvação de nossas almas.
+cinto_mae_de_deus:
+  fonte: 2
+  titulo: da Deposição do Precioso Cinto da Santíssima Mãe de Deus
+  tom: 8
+  versos:
+  - - Ó Sempre-Virgem Mãe de Deus, proteção da humanidade,
+    - 'deixaste um poderoso legado ao teu povo:'
+    - a veste e o cinto de teu puríssimo corpo,
+    - que permaneceram incorruptos pelo teu parto virginal;
+    - pois em ti a natureza e o tempo se renovam.
+    - Por isso, suplicamos-te que concedas-nos a paz
+  - - e grande misericórdia às nossas almas.
+caritao:
+  fonte: 2
+  titulo: a São Caritão, o Confessor
+  tom: 8
+  versos:
+  - - Com as correntes de tuas lágrimas regaste o deserto estéril,
+    - e com os suspiros do profundo de tua alma fizeste-o frutificar ao cêntuplo;
+    - foste um farol para todo o mundo, resplandecendo com milagres.
+  - - Ó Caritão, nosso pai, roga a Cristo Deus que salve as nossas almas.
+hierarcas_moscou:
+  fonte: 2
+  titulo: aos Santos Hierarcas de Moscou
+  tom: 4
+  versos:
+  - - Ó primazes da Rússia, verdadeiros guardiões das tradições apostólicas,
+    - 'colunas inabaláveis, mestres da Ortodoxia:'
+    - Pedro, Aleixo, Jonas, Filipe, Hermógenes e Tíkhon,
+    - suplicai ao Soberano de todos
+  - - que conceda a paz ao mundo e grande misericórdia às nossas almas.
+padres_setimo_concilio:
+  fonte: 2
+  titulo: aos Santos Padres do Sétimo Concílio Ecumênico
+  tom: 8
+  versos:
+  - - '***Tu és sumamente glorificado, ó Cristo nosso Deus,'
+    - que estabeleceste nossos santos pais como estrelas luminosas sobre a terra,
+    - e através deles nos conduziste à verdadeira Fé.
+  - - Ó Misericordiosíssimo, glória a Ti.
+terremoto:
+  fonte: 2
+  titulo: da Comemoração do Grande Terremoto
+  tom: 8
+  versos:
+  - - 'Ó Cristo nosso Deus, que olhas para a terra e a fazes tremer:'
+    - livra-nos da terrível ameaça do terremoto,
+    - e envia sobre nós as Tuas ricas misericórdias e salva-nos,
+  - - pelas súplicas da Mãe de Deus.
+demetrio:
+  fonte: 2
+  titulo: ao Santo Grande Mártir Demétrio
+  tom: 3
+  versos:
+  - - O mundo inteiro te teve como grande defensor nas aflições,
+    - pois tu venceste os pagãos, ó portador da paixão Demétrio.
+    - Por isso, assim como abateste o orgulho de Lieu
+    - e designaste o audaz Nestor para o combate,
+    - suplica a Cristo Deus
+  - - que nos conceda a grande misericórdia.
