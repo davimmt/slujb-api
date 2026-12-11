@@ -125,6 +125,36 @@ async function main() {
   await writeFile(path.join(API, 'versao.json'), json({ versao }));
   console.log(`versao: ${versao}`);
 
+  // 4b) Busca por prefixo: um arquivo por prefixo de palavra (3+ letras, sem acento, minúsculo).
+  //     Cada arquivo lista os hinos com alguma palavra que começa com o prefixo.
+  //     Um prefixo que não foi gerado (ou frase com mais de uma palavra) devolve 404.
+  const MIN_PREFIXO = 3;
+  const semAcento = (s) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+  const resumos = [];
+  const hinosPorPrefixo = new Map();
+  for (const { nome } of COLECOES) {
+    for (const item of Object.values(porColecao[nome])) {
+      const i = resumos.length;
+      resumos.push({ id: item.id, url: `/api/v1/${nome}/${item.id}.json`, titulo: item.titulo, tom: item.tom, fonte: item.fonte });
+      const palavras = new Set(semAcento([item.titulo, ...item.versos.flat()].join(' ')).match(/[a-z0-9]+/g) ?? []);
+      for (const palavra of palavras) {
+        for (let n = MIN_PREFIXO; n <= palavra.length; n++) {
+          const prefixo = palavra.slice(0, n);
+          if (!hinosPorPrefixo.has(prefixo)) hinosPorPrefixo.set(prefixo, new Set());
+          hinosPorPrefixo.get(prefixo).add(i);
+        }
+      }
+    }
+  }
+  await mkdir(path.join(API, 'hinos', 'query'), { recursive: true });
+  const checarBusca = validar('Busca');
+  for (const [prefixo, indices] of hinosPorPrefixo) {
+    const busca = { prefixo, total: indices.size, itens: [...indices].map((i) => resumos[i]) };
+    if (!checarBusca(busca)) throw new Error(`busca/${prefixo}: ${ajv.errorsText(checarBusca.errors)}`);
+    await writeFile(path.join(API, 'hinos', 'query', `${prefixo}.json`), json(busca));
+  }
+  console.log(`busca: ${hinosPorPrefixo.size} prefixos`);
+
   // 5) O spec é publicado junto com a API.
   await writeFile(path.join(API, 'openapi.json'), json(spec));
   await writeFile(path.join(DIST, '.nojekyll'), '');

@@ -84,6 +84,14 @@ Em app estático (ex.: Astro), dá para baixar `tudo.json` no build e não fazer
 | --- | --- |
 | `/octoecos/{tom}.json` | partes móveis do tom, de 1 a 8: tropário, kondákion e dogmática `ressurrecional_tN` (campos `tropario`, `kondakio`, `dogmatica`) |
 
+### Busca por prefixo
+
+| URL | Conteúdo |
+| --- | --- |
+| `/hinos/query/{prefixo}.json` | hinos com alguma palavra que começa com o prefixo, sem acento e em minúsculas (ex.: `mae`, `ressurr`). Mínimo de 3 letras |
+
+É um arquivo estático gerado no build para cada prefixo, então só existem os prefixos gerados: os demais devolvem 404, e frases com mais de uma palavra não estão cobertas. A lista de prefixos vem de todos os títulos e versos.
+
 ### Como descobrir os ids
 
 Para ver quais ids existem antes de pedir um item:
