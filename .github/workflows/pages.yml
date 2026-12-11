@@ -3,6 +3,7 @@ name: Deploy slujb-api to Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -51,6 +52,8 @@ jobs:
 
   deploy:
     name: Deploy
+    # PR só roda o build e o smoke test; publicar é só no push para main.
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
