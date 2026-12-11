@@ -4,6 +4,7 @@
 // o schema, ou se o spec documentar uma URL que não foi gerada.
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { parse } from 'yaml';
 import Ajv from 'ajv';
@@ -111,13 +112,26 @@ async function main() {
   }
   await writeFile(path.join(API, 'indice.json'), json(indice));
 
-  // 4) O spec é publicado junto com a API.
+  // 4) Versão + tudo num arquivo, para clientes com cache (ver public/slujb.js).
+  //    A versão é um hash do conteúdo: não muda se os textos não mudarem.
+  const colecoes = Object.fromEntries(
+    Object.entries(porColecao).map(([nome, itens]) => [nome, Object.values(itens)]),
+  );
+  const versao = createHash('sha256').update(json({ fontes: FONTES, colecoes })).digest('hex').slice(0, 12);
+  const tudo = { versao, fontes: FONTES, colecoes };
+  const checarTudo = validar('Tudo');
+  if (!checarTudo(tudo)) throw new Error(`tudo: ${ajv.errorsText(checarTudo.errors)}`);
+  await writeFile(path.join(API, 'tudo.json'), json(tudo));
+  await writeFile(path.join(API, 'versao.json'), json({ versao }));
+  console.log(`versao: ${versao}`);
+
+  // 5) O spec é publicado junto com a API.
   await writeFile(path.join(API, 'openapi.json'), json(spec));
   await writeFile(path.join(DIST, '.nojekyll'), '');
   // Página inicial (guia de uso e busca) vem de public/.
   await cp(path.join(ROOT, 'public'), DIST, { recursive: true });
 
-  // 5) Confere o spec contra o que foi gerado.
+  // 6) Confere o spec contra o que foi gerado.
   for (const { nome } of COLECOES) {
     for (const p of [`/${nome}.json`, `/${nome}/{id}.json`]) {
       if (!spec.paths[p]) throw new Error(`coleção ${nome} sem path ${p} no openapi.yaml`);

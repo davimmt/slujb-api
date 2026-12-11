@@ -15,6 +15,15 @@ const casos = [
       Object.keys(i.fontes).length === 2 &&
       i.octoecos.url === '/api/v1/octoecos/{tom}.json',
   ],
+  ['/api/v1/versao.json', (v) => /^[0-9a-f]{12}$/.test(v.versao)],
+  [
+    '/api/v1/tudo.json',
+    (t) =>
+      /^[0-9a-f]{12}$/.test(t.versao) &&
+      t.colecoes.troparios?.length === 41 &&
+      t.colecoes.kondakios?.length === 41 &&
+      t.colecoes.dogmaticos?.length === 8,
+  ],
   ['/api/v1/troparios.json', (l) => Array.isArray(l) && l.length === 41],
   [
     '/api/v1/troparios/rei_dos_ceus.json',
@@ -74,6 +83,71 @@ const naoExiste = await fetch(BASE + '/api/v1/troparios/nao-existe.json');
 const passou404 = naoExiste.status === 404;
 if (!passou404) falhas++;
 console.log(`${passou404 ? 'OK  ' : 'FAIL'} ${naoExiste.status} /api/v1/troparios/nao-existe.json (esperado 404)`);
+
+// Cliente com cache (public/slujb.js): 1º carregamento baixa tudo; os seguintes,
+// dentro do intervalo, não fazem pedido; depois dele, só versao.json.
+{
+  const js = await fetch(BASE + '/slujb.js');
+  const jsOk = js.status === 200 && (js.headers.get('content-type') ?? '').includes('javascript');
+  if (!jsOk) falhas++;
+  console.log(`${jsOk ? 'OK  ' : 'FAIL'} ${js.status} /slujb.js (content-type javascript)`);
+
+  const { Slujb } = await import(new URL('../public/slujb.js', import.meta.url));
+  const mapa = new Map();
+  const storage = { getItem: (k) => mapa.get(k) ?? null, setItem: (k, v) => mapa.set(k, v), removeItem: (k) => mapa.delete(k) };
+  const pedidos = [];
+  const contar = (url, init) => (pedidos.push(new URL(url).pathname), fetch(url, init));
+  const novo = (intervalo) => new Slujb({ base: BASE + '/api/v1/', storage, fetch: contar, intervalo });
+
+  const t = await novo(60_000).tropario('ressurrecional_t6');
+  const o = await novo(60_000).octoecos(6); // "reload": nova instância, mesmo storage
+  const depoisCache = pedidos.length;
+
+  // Intervalo vencido: responde do cache na hora e confere a versão em segundo plano.
+  const vencido = novo(0);
+  const dadosVencido = await vencido.dados();
+  await vencido.revalidando;
+
+  await novo(60_000).atualizar(); // força: só versao.json
+  const casosCliente = [
+    ['1º carregamento baixa tudo.json', t?.tom === 6 && pedidos[0] === '/api/v1/tudo.json'],
+    ['reload dentro do intervalo não faz pedido', depoisCache === 1 && o.dogmatica?.id === 'ressurrecional_t6'],
+    ['intervalo vencido responde do cache e confere só versao.json', dadosVencido.colecoes.troparios.length === 41 && pedidos[1] === '/api/v1/versao.json'],
+    ['atualizar() pede só versao.json', pedidos.length === 3 && pedidos[2] === '/api/v1/versao.json'],
+    ['item inexistente devolve null', (await novo(60_000).tropario('nao-existe')) === null],
+    ['dados vêm congelados', Object.isFrozen(t) && Object.isFrozen(t.versos[0])],
+  ];
+
+  // Sem rede e com rede travada: usa o cache; o travado respeita o timeout.
+  const opts = { base: BASE + '/api/v1/', storage, intervalo: 0 };
+  const offline = new Slujb({ ...opts, fetch: () => Promise.reject(new Error('offline')) });
+  casosCliente.push(['offline usa o cache', (await offline.atualizar()).colecoes.troparios.length === 41]);
+  const travado = new Slujb({ ...opts, timeout: 200, fetch: () => new Promise(() => {}) });
+  const inicio = Date.now();
+  const r = await travado.atualizar();
+  casosCliente.push(['rede travada cai no cache após o timeout', r.colecoes.troparios.length === 41 && Date.now() - inicio < 2000]);
+
+  // Concorrência: atualizar() no meio de outra carga não perde a sua promessa.
+  const conc = novo(60_000);
+  const p1 = conc.atualizar();
+  const p2 = conc.atualizar();
+  await p1;
+  casosCliente.push(['atualizar() concorrente mantém o pendente', conc.pendente === p2 || conc.pendente === null]);
+  await p2;
+
+  // Versão nova: onAtualizar recebe os dados novos.
+  storage.setItem(`slujb-api:${BASE}/api/v1/`, JSON.stringify({ ...JSON.parse(mapa.get(`slujb-api:${BASE}/api/v1/`)), versao: '000000000000', checadoEm: 0 }));
+  let novos = null;
+  const comVersaoVelha = new Slujb({ ...opts, onAtualizar: (d) => (novos = d) });
+  await comVersaoVelha.dados();
+  await comVersaoVelha.revalidando;
+  casosCliente.push(['versão diferente baixa tudo e chama onAtualizar', novos?.versao && novos.versao !== '000000000000']);
+
+  for (const [nome, ok] of casosCliente) {
+    if (!ok) falhas++;
+    console.log(`${ok ? 'OK  ' : 'FAIL'} cliente: ${nome}`);
+  }
+}
 
 if (falhas) {
   console.error(`${falhas} falha(s)`);

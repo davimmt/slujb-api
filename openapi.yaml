@@ -169,6 +169,41 @@ paths:
         '404':
           $ref: '#/components/responses/NaoEncontrado'
 
+  /versao.json:
+    get:
+      tags: [Índice]
+      operationId: obterVersao
+      summary: Versão atual dos dados (hash do conteúdo)
+      description: |
+        Arquivo minúsculo para saber se os dados mudaram. `versao` é um hash do
+        conteúdo de todas as coleções: só muda quando algum texto muda. Um
+        cliente com cache pede só este arquivo e baixa `/tudo.json` de novo
+        apenas se a versão for diferente da que já tem.
+      responses:
+        '200':
+          description: Versão dos dados.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Versao'
+
+  /tudo.json:
+    get:
+      tags: [Índice]
+      operationId: obterTudo
+      summary: Todas as coleções, com o texto, num só arquivo
+      description: |
+        Feito para guardar em cache no cliente (ou embutir no build de um app).
+        Traz a mesma `versao` de `/versao.json`. Para evitar o cache de 10 min
+        do GitHub Pages logo depois de um deploy, peça `/tudo.json?v={versao}`.
+      responses:
+        '200':
+          description: Todas as coleções.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tudo'
+
 components:
   parameters:
     Id:
@@ -319,3 +354,35 @@ components:
           $ref: '#/components/schemas/Kondakio'
         dogmatica:
           $ref: '#/components/schemas/Hino'
+
+    Versao:
+      type: object
+      required: [versao]
+      additionalProperties: false
+      properties:
+        versao:
+          type: string
+          pattern: '^[0-9a-f]{12}$'
+          description: Hash (12 caracteres hex) do conteúdo de todas as coleções.
+
+    Tudo:
+      type: object
+      required: [versao, fontes, colecoes]
+      additionalProperties: false
+      properties:
+        versao:
+          type: string
+          pattern: '^[0-9a-f]{12}$'
+        fontes:
+          type: object
+          description: Igual a `fontes` em `/indice.json`.
+          additionalProperties:
+            type: string
+            enum: [octoecos, menaion]
+        colecoes:
+          type: object
+          description: "Nome da coleção -> lista completa (igual a `/{nome}.json`). Ex.: troparios, kondakios, dogmaticos."
+          additionalProperties:
+            type: array
+            items:
+              $ref: '#/components/schemas/Hino'
