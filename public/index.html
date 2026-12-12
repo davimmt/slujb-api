@@ -87,7 +87,7 @@
     .divider { height: 1px; width: 40px; background: rgb(180 140 70 / 0.35); margin: 12px 0 16px; }
     .versos p { margin: 0 0 12px; line-height: 1.9; }
     .versos p:last-child { margin-bottom: 0; }
-    article.hino.corrido .versos p { text-align: justify; hyphens: auto; }
+    .versos p { text-align: justify; hyphens: auto; }
     mark { background: var(--mark); color: inherit; padding: 0 .1em; border-radius: 2px; }
 
     .pager { display: flex; gap: 12px; align-items: center; margin: 8px 0 40px; font-size: 14px; color: var(--muted); }
@@ -254,14 +254,9 @@
       history.replaceState({}, "", url);
     }
 
-    // corrido: o texto da API como vem, com as barras / e // visíveis, justificado.
-    // Sem corrido: uma linha por verso, como no livro.
-    function versosHtml(versos, q, corrido) {
-      if (corrido) return `<p>${highlight(versos, q)}</p>`;
-      return versos
-        .split(" // ")
-        .map((bloco) => `<p>${bloco.split(" / ").map((linha) => highlight(linha, q)).join("<br>")}</p>`)
-        .join("");
+    // O texto da API como vem, com as barras / e // visíveis (sem quebras nem tratamento extra).
+    function versosHtml(versos, q) {
+      return `<p>${highlight(versos, q)}</p>`;
     }
 
     // i: posição em `filtered`. Só a lista (cards) tem i: ali o texto é corrido e o card abre em tela cheia.
@@ -274,7 +269,7 @@
             <span class="id">· ${esc(item.id)}</span></p>
           <h3>${highlight(item.titulo, q)}</h3>
           <div class="divider"></div>
-          <div class="versos">${versosHtml(item.texto, q, corrido)}</div>
+          <div class="versos">${versosHtml(item.texto, q)}</div>
         </article>`;
     }
 
