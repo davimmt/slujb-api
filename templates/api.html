@@ -146,13 +146,13 @@ with urllib.request.urlopen(url) as r:
     octoecos = json.load(r)
 
 print(octoecos["tropario"]["titulo"], octoecos["tom"])
-print(octoecos["tropario"]["versos"])`,
+print(octoecos["tropario"]["texto"])`,
 
       "JS": () => `const r = await fetch("${EXEMPLO_URL()}");
 const octoecos = await r.json();
 
 console.log(octoecos.tropario.titulo, octoecos.tom);
-console.log(octoecos.tropario.versos);`,
+console.log(octoecos.tropario.texto);`,
 
       "Go": () => `package main
 
@@ -166,7 +166,7 @@ type Octoecos struct {
 	Tom      int \`json:"tom"\`
 	Tropario struct {
 		Titulo string     \`json:"titulo"\`
-		Versos string \`json:"versos"\`
+		Texto string \`json:"texto"\`
 	} \`json:"tropario"\`
 }
 

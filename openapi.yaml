@@ -253,10 +253,10 @@ components:
     Hino:
       type: object
       description: |
-        Texto de um hino litúrgico (tropário, kondákion). `versos` preserva as pausas do texto
+        Texto de um hino litúrgico (tropário, kondákion). `texto` preserva as pausas do texto
         original: cada bloco corresponde a um trecho separado por `//`, e cada
         linha dentro dele corresponde a um trecho separado por `/`.
-      required: [id, fonte, titulo, tom, versos]
+      required: [id, fonte, titulo, tom, texto]
       additionalProperties: false
       properties:
         id:
@@ -275,7 +275,7 @@ components:
           type: integer
           minimum: 1
           maximum: 8
-        versos:
+        texto:
           type: string
           minLength: 1
           description: 'Texto do hino. Blocos separados por " // " (o // do original); linhas dentro do bloco separadas por " / ".'

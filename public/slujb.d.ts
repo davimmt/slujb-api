@@ -9,7 +9,7 @@ export interface Hino {
   readonly tom: number;
   /** Blocos (separados por // no original), cada um com linhas (separadas por /). */
   /** Blocos separados por " // "; linhas dentro do bloco, por " / ". */
-  readonly versos: string;
+  readonly texto: string;
 }
 
 export interface Tudo {

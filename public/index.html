@@ -276,14 +276,14 @@
             <span class="id">· ${esc(item.id)}</span></p>
           <h3>${highlight(item.titulo, q)}</h3>
           <div class="divider"></div>
-          <div class="versos">${versosHtml(item.versos, q, corrido)}</div>
+          <div class="versos">${versosHtml(item.texto, q, corrido)}</div>
         </article>`;
     }
 
     function applyFilter() {
       const q = normalize(query);
       filtered = items.filter((item) =>
-        normalize([item.titulo, item.tipo, item.tom, fontes[item.fonte], item.versos].join(" ")).includes(q)
+        normalize([item.titulo, item.tipo, item.tom, fontes[item.fonte], item.texto].join(" ")).includes(q)
       );
       page = 1;
       syncURL();

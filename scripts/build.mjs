@@ -136,7 +136,7 @@ async function main() {
     for (const item of Object.values(porColecao[nome])) {
       const i = resumos.length;
       resumos.push({ id: item.id, url: `/api/v1/${nome}/${item.id}.json`, titulo: item.titulo, tom: item.tom, fonte: item.fonte });
-      const palavras = new Set(semAcento([item.titulo, item.versos].join(' ')).match(/[a-z0-9]+/g) ?? []);
+      const palavras = new Set(semAcento([item.titulo, item.texto].join(' ')).match(/[a-z0-9]+/g) ?? []);
       for (const palavra of palavras) {
         for (let n = MIN_PREFIXO; n <= palavra.length; n++) {
           const prefixo = palavra.slice(0, n);

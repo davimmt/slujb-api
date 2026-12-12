@@ -42,7 +42,7 @@ const casos = [
   ],
   [
     '/api/v1/troparios/ressurrecional_t6.json',
-    (t) => t.id === 'ressurrecional_t6' && t.fonte === 1 && t.tom === 6 && t.versos.split(' // ').length === 2,
+    (t) => t.id === 'ressurrecional_t6' && t.fonte === 1 && t.tom === 6 && t.texto.split(' // ').length === 2,
   ],
   [
     '/api/v1/troparios/terremoto.json',
@@ -53,7 +53,7 @@ const casos = [
   ['/api/v1/dogmaticos/ressurrecional_t6.json', (d) => d.id === 'ressurrecional_t6' && d.fonte === 1 && d.tom === 6],
   [
     '/api/v1/kondakios/ressurrecional_t6.json',
-    (k) => k.id === 'ressurrecional_t6' && k.fonte === 1 && k.tom === 6 && k.versos.length > 0,
+    (k) => k.id === 'ressurrecional_t6' && k.fonte === 1 && k.tom === 6 && k.texto.length > 0,
   ],
   [
     '/api/v1/kondakios/demetrio.json',

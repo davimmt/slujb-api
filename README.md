@@ -104,15 +104,15 @@ Cada entrada de `itens` traz a `url` do item completo. Por exemplo, para o tom 6
 
 ### Formato da resposta
 
-Um hino (tropário ou kondákion) tem a forma (exemplo abreviado, `versos` tem menos linhas que o original):
+Um hino (tropário ou kondákion) tem a forma (exemplo abreviado, `texto` tem menos linhas que o original):
 
 ```json
-{"id":"ressurrecional_t6","fonte":1,"titulo":"Ressurrecional","tom":6,"versos":"Acima do Teu túmulo / estavam os Poderes angélicos, // Ó Senhor, ressuscitado dentre os mortos, glória a Ti!"}
+{"id":"ressurrecional_t6","fonte":1,"titulo":"Ressurrecional","tom":6,"texto":"Acima do Teu túmulo / estavam os Poderes angélicos, // Ó Senhor, ressuscitado dentre os mortos, glória a Ti!"}
 ```
 
 - `fonte`: inteiro. `1` = Octoecos (ciclo por tom), `2` = Menaion (festas e santos). O mapeamento completo vem em `fontes` no `/indice.json`.
 - `tom`: inteiro de 1 a 8.
-- `versos`: uma string. Os blocos são separados por ` // ` (o `//` do texto original) e as linhas dentro de cada bloco por ` / `. Para exibir, basta dividir nesses separadores.
+- `texto`: uma string. Os blocos são separados por ` // ` (o `//` do texto original) e as linhas dentro de cada bloco por ` / `. Para exibir, basta dividir nesses separadores.
 
 Ids que não existem devolvem 404 com corpo JSON `{"erro": 404, "mensagem": "Não encontrado"}` (o build gera o `404.html` do Pages com esse JSON).
 
