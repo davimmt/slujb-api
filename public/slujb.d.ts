@@ -8,7 +8,8 @@ export interface Hino {
   /** 1 a 8. */
   readonly tom: number;
   /** Blocos (separados por // no original), cada um com linhas (separadas por /). */
-  readonly versos: readonly (readonly string[])[];
+  /** Blocos separados por " // "; linhas dentro do bloco, por " / ". */
+  readonly versos: string;
 }
 
 export interface Tudo {

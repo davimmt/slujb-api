@@ -255,7 +255,8 @@
 
     function versosHtml(versos, q) {
       return versos
-        .map((bloco) => `<p>${bloco.map((linha) => highlight(linha, q)).join("<br>")}</p>`)
+        .split(" // ")
+        .map((bloco) => `<p>${bloco.split(" / ").map((linha) => highlight(linha, q)).join("<br>")}</p>`)
         .join("");
     }
 
@@ -275,7 +276,7 @@
     function applyFilter() {
       const q = normalize(query);
       filtered = items.filter((item) =>
-        normalize([item.titulo, item.tipo, item.tom, fontes[item.fonte], ...item.versos.flat()].join(" ")).includes(q)
+        normalize([item.titulo, item.tipo, item.tom, fontes[item.fonte], item.versos].join(" ")).includes(q)
       );
       page = 1;
       syncURL();

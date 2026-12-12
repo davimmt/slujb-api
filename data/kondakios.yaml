@@ -1,435 +1,214 @@
 # Kondákions do slujba (src/data/kondákions.json), convertidos em lote.
 # Chave = id, usado na URL: /api/v1/kondakios/{id}.json
 # fonte: 1 = octoecos, 2 = menaion.
-# versos: separados por // no original; cada bloco é uma lista de linhas (separadas por /).
+# versos: uma string. Blocos separados por " // " (o que no original é //), linhas dentro do bloco separadas por " / ".
 ressurrecional_t1:
   fonte: 1
   titulo: Ressurrecional
   tom: 1
-  versos:
-  - - Como Deus, Tu ressuscitaste do túmulo gloriosamente,
-    - ressuscitando o mundo contigo;
-    - a natureza humana Te canta como Deus,
-    - pois a morte foi dissipada.
-    - Adão rejubila, ó Mestre;
-    - 'e Eva, doravante liberta das suas cadeias, proclama na alegria:'
-  - - ó Cristo, Tu és aquele que concede a todos os homens a ressurreição!
+  versos: "Como Deus, Tu ressuscitaste do túmulo gloriosamente, / ressuscitando o mundo contigo; / a natureza humana Te canta como Deus, / pois a morte foi dissipada. / Adão rejubila, ó Mestre; / e Eva, doravante liberta das suas cadeias, proclama na alegria: // ó Cristo, Tu és aquele que concede a todos os homens a ressurreição!"
 ressurrecional_t2:
   fonte: 1
   titulo: Ressurrecional
   tom: 2
-  versos:
-  - - Tu ressuscitaste do túmulo, ó Salvador onipotente,
-    - o Inferno ficou aterrorizado e os mortos ressuscitaram.
-    - A Criação diante desta visão rejubila Contigo.
-    - Adão está em júbilo
-  - - e o mundo, ó meu Salvador, louva-Te para sempre.
+  versos: Tu ressuscitaste do túmulo, ó Salvador onipotente, / o Inferno ficou aterrorizado e os mortos ressuscitaram. / A Criação diante desta visão rejubila Contigo. / Adão está em júbilo // e o mundo, ó meu Salvador, louva-Te para sempre.
 ressurrecional_t3:
   fonte: 1
   titulo: Ressurrecional
   tom: 3
-  versos:
-  - - Hoje, Tu, ó Compassivo, ressuscitaste do túmulo,
-    - e nos conduziste para fora dos portões da morte.
-    - Hoje Adão festeja e Eva rejubila,
-    - e com eles os Profetas e Patriarcas, sem cessar
-  - - louvam o divino poder da Tua autoridade.
+  versos: Hoje, Tu, ó Compassivo, ressuscitaste do túmulo, / e nos conduziste para fora dos portões da morte. / Hoje Adão festeja e Eva rejubila, / e com eles os Profetas e Patriarcas, sem cessar // louvam o divino poder da Tua autoridade.
 ressurrecional_t4:
   fonte: 1
   titulo: Ressurrecional
   tom: 4
-  versos:
-  - - O meu Salvador e Libertador,
-    - como Deus, resgatou os mortais
-    - das amarras do túmulo,
-    - e quebrou as portas do Inferno,
-  - - e como Mestre, ressuscitou ao terceiro dia.
+  versos: O meu Salvador e Libertador, / como Deus, resgatou os mortais / das amarras do túmulo, / e quebrou as portas do Inferno, // e como Mestre, ressuscitou ao terceiro dia.
 ressurrecional_t5:
   fonte: 1
   titulo: Ressurrecional
   tom: 5
-  versos:
-  - - Tu, ó meu Salvador, desceste ao Inferno,
-    - e partiste em pedaços os portões, como Todo-Poderoso,
-    - e como Criador, ressuscitaste os mortos,
-    - e destruíste, ó Cristo, o aguilhão da morte,
-    - e libertou Adão da maldição, ó Tu Que amas a humanidade.
-    - 'Por isso, nós todos clamamos:'
-  - - Salva-nos, ó Senhor.
+  versos: "Tu, ó meu Salvador, desceste ao Inferno, / e partiste em pedaços os portões, como Todo-Poderoso, / e como Criador, ressuscitaste os mortos, / e destruíste, ó Cristo, o aguilhão da morte, / e libertou Adão da maldição, ó Tu Que amas a humanidade. / Por isso, nós todos clamamos: // Salva-nos, ó Senhor."
 ressurrecional_t6:
   fonte: 1
   titulo: Ressurrecional
   tom: 6
-  versos:
-  - - Com Sua mão vivificante,
-    - resgatou todos os mortos do vale das trevas,
-    - Cristo Deus, o Doador da Vida,
-    - concedeu a ressurreição ao gênero humano.
-    - Pois Ele é o Salvador de todos, a Ressurreição e a Vida
-  - - e o Deus de todos.
+  versos: Com Sua mão vivificante, / resgatou todos os mortos do vale das trevas, / Cristo Deus, o Doador da Vida, / concedeu a ressurreição ao gênero humano. / Pois Ele é o Salvador de todos, a Ressurreição e a Vida // e o Deus de todos.
 ressurrecional_t7:
   fonte: 1
   titulo: Ressurrecional
   tom: 7
-  versos:
-  - - Não mais a dominação da Morte
-    - será capaz de manter os cativos,
-    - pois Cristo descendo demoliu e destruiu os seus poderes.
-    - O Inferno está confinado,
-    - 'os Profetas rejubilam à uma só voz, dizendo:'
-    - “O Salvador veio para aqueles que têm Fé.
-  - - Saiam, ó fiéis, para a Ressurreição.”
+  versos: "Não mais a dominação da Morte / será capaz de manter os cativos, / pois Cristo descendo demoliu e destruiu os seus poderes. / O Inferno está confinado, / os Profetas rejubilam à uma só voz, dizendo: / “O Salvador veio para aqueles que têm Fé. // Saiam, ó fiéis, para a Ressurreição.”"
 ressurrecional_t8:
   fonte: 1
   titulo: Ressurrecional
   tom: 8
-  versos:
-  - - Ressuscitando do túmulo, tu acordaste os mortos
-    - e levantaste Adão, e Eva dançou de alegria na Tua Ressurreição,
-    - e os confins da terra mantiveram festas triunfais
-  - - na Tua Ressurreição dentre os mortos, ó Tu Que és misericordiosíssimo.
+  versos: Ressuscitando do túmulo, tu acordaste os mortos / e levantaste Adão, e Eva dançou de alegria na Tua Ressurreição, / e os confins da terra mantiveram festas triunfais // na Tua Ressurreição dentre os mortos, ó Tu Que és misericordiosíssimo.
 zinaida_filonila:
   fonte: 2
   titulo: às Santas Mártires Zinaída e Filonila
   tom: 2
-  versos:
-  - - Ó imitadoras de Estevão, o primeiro entre os mártires,
-    - e companheiras dos médicos anárgiros,
-    - por causa de Cristo, a Pedra Angular, fostes apedrejadas até a morte,
-    - perseguidas pelo povo de coração endurecido;
-    - e tendo adquirido coragem diante da Santíssima Trindade,
-    - afastai os males dos homens sofredores;
-    - ó mártires, orai ao Deus misericordioso
-  - - para que nós que honramos com fé vossos sofrimentos possamos ser salvos.
+  versos: Ó imitadoras de Estevão, o primeiro entre os mártires, / e companheiras dos médicos anárgiros, / por causa de Cristo, a Pedra Angular, fostes apedrejadas até a morte, / perseguidas pelo povo de coração endurecido; / e tendo adquirido coragem diante da Santíssima Trindade, / afastai os males dos homens sofredores; / ó mártires, orai ao Deus misericordioso // para que nós que honramos com fé vossos sofrimentos possamos ser salvos.
 zinaida:
   fonte: 2
   titulo: à Santa Mártir Zinaída
   tom: 4
-  versos:
-  - - Teu venerabilíssimo templo revelou-se a todos os fiéis
-    - como cura do espírito,
-    - portanto com altas vozes clamamos a ti,
-    - 'ó honrabilíssima virgem mártir Zinaída:'
-  - - Roga incessantemente por todos nós a Cristo Deus.
+  versos: "Teu venerabilíssimo templo revelou-se a todos os fiéis / como cura do espírito, / portanto com altas vozes clamamos a ti, / ó honrabilíssima virgem mártir Zinaída: // Roga incessantemente por todos nós a Cristo Deus."
 admiravel_protetora:
   fonte: 2
   titulo: à Mãe de Deus
   tom: 6
-  versos:
-  - - Ó admirável Protetora dos Cristãos
-    - e nossa Medianeira ante o Criador,
-    - não desprezes as súplicas de nenhum de nós pecadores,
-    - mas apressa-Te em auxiliar-nos como Mãe bondosa que és,
-    - pois Te invocamos com fé.
-    - Roga por nós junto de Deus,
-  - - tu que defendes sempre aqueles que Te veneram.
+  versos: Ó admirável Protetora dos Cristãos / e nossa Medianeira ante o Criador, / não desprezes as súplicas de nenhum de nós pecadores, / mas apressa-Te em auxiliar-nos como Mãe bondosa que és, / pois Te invocamos com fé. / Roga por nós junto de Deus, // tu que defendes sempre aqueles que Te veneram.
 jonas_moscou:
   fonte: 2
   titulo: a São Jonas, Hierarca Metropolitano de Moscou
   tom: 8
-  versos:
-  - - Desde a infância te entregaste ao Senhor, ó sábio,
-    - mortificando o teu corpo através do jejum e da vigília;
-    - por isso, foste mostrado como vaso puro e morada do Espírito Todo-Santo.
-    - Por esta causa Ele te ordenou hierarca e pastor para a Sua Igreja;
-    - e, tendo-a apascentado bem, partiste para o Senhor a Quem amaste.
-    - 'Portanto, nós te suplicamos: lembra-te de nós que honramos a tua santa memória com fé,'
-    - 'para que todos possamos clamar a ti:'
-  - - Alegra-te, ó pai Jonas, honorabilíssimo e santo hierarca!
+  versos: "Desde a infância te entregaste ao Senhor, ó sábio, / mortificando o teu corpo através do jejum e da vigília; / por isso, foste mostrado como vaso puro e morada do Espírito Todo-Santo. / Por esta causa Ele te ordenou hierarca e pastor para a Sua Igreja; / e, tendo-a apascentado bem, partiste para o Senhor a Quem amaste. / Portanto, nós te suplicamos: lembra-te de nós que honramos a tua santa memória com fé, / para que todos possamos clamar a ti: // Alegra-te, ó pai Jonas, honorabilíssimo e santo hierarca!"
 macario_grande:
   fonte: 2
   titulo: a São Macário, o Grande
   tom: 1
-  versos:
-  - - Tendo consumado uma vida bem-aventurada junto aos coros dos mártires,
-    - na terra dos mansos dignamente te estabeleces, ó Macário teóforo;
-    - e, tendo habitado o deserto como se fora uma cidade,
-    - destes testemunho da graça dos milagres recebida de Deus.
-  - - Portanto, nós te honramos.
+  versos: Tendo consumado uma vida bem-aventurada junto aos coros dos mártires, / na terra dos mansos dignamente te estabeleces, ó Macário teóforo; / e, tendo habitado o deserto como se fora uma cidade, / destes testemunho da graça dos milagres recebida de Deus. // Portanto, nós te honramos.
 eusebio_samosata:
   fonte: 2
   titulo: ao Santo Hieromártir Eusébio, Bispo de Samósata
   tom: 4
-  versos:
-  - - Como hierarca viveste piedosamente,
-    - e tendo percorrido o caminho do martírio,
-    - destruíste as oferendas dos idólatras,
-    - ó Santo Hierarca Eusébio.
-    - Pela tua ousadia perante Cristo nosso Deus,
-  - - roga-Lhe que salve as nossas almas.
+  versos: Como hierarca viveste piedosamente, / e tendo percorrido o caminho do martírio, / destruíste as oferendas dos idólatras, / ó Santo Hierarca Eusébio. / Pela tua ousadia perante Cristo nosso Deus, // roga-Lhe que salve as nossas almas.
 pedro_paulo:
   fonte: 2
   titulo: aos Santos Apóstolos Pedro e Paulo
   tom: 2
-  versos:
-  - - Recebeste para Ti, ó Senhor,
-    - os divinamente inspirados pregadores, os Corifeus dos Teus Apóstolos,
-    - para participarem de Teus bens e de Teu repouso;
-    - pois aceitaste seus labores e sua morte
-    - acima de todo sacrifício,
-  - - ó Tu que És o único conhecedor do coração dos homens.
+  versos: Recebeste para Ti, ó Senhor, / os divinamente inspirados pregadores, os Corifeus dos Teus Apóstolos, / para participarem de Teus bens e de Teu repouso; / pois aceitaste seus labores e sua morte / acima de todo sacrifício, // ó Tu que És o único conhecedor do coração dos homens.
 padres_primeiros_concilios:
   fonte: 2
   titulo: aos Santos Padres dos Seis Primeiros Concílios Ecumênicos
   tom: 8
-  versos:
-  - - A pregação dos apóstolos e as doutrinas dos pais confirmaram a única Fé da Igreja.
-    - E, vestida do manto da verdade, tecido da mais alta teologia,
-  - - Ela glorifica o grande mistério da piedade.
+  versos: A pregação dos apóstolos e as doutrinas dos pais confirmaram a única Fé da Igreja. / E, vestida do manto da verdade, tecido da mais alta teologia, // Ela glorifica o grande mistério da piedade.
 serafim_sarov:
   fonte: 2
   titulo: a São Serafim de Sarov
   tom: 2
-  versos:
-  - - Desprezando a beleza do mundo e a corrupção dele,
-    - tu fizeste a tua morada no Mosteiro de Sarov.
-    - E tendo vivido lá como um anjo, tu te tornaste para muitos uma via de salvação.
-    - Por essa razão Cristo te glorificou, ó padre Serafim,
-    - e te enriqueceu com o dom de curas e milagres.
-    - 'Por isso, nós cantamos a ti:'
-  - - Rejubila, ó nosso venerável padre Serafim!
+  versos: "Desprezando a beleza do mundo e a corrupção dele, / tu fizeste a tua morada no Mosteiro de Sarov. / E tendo vivido lá como um anjo, tu te tornaste para muitos uma via de salvação. / Por essa razão Cristo te glorificou, ó padre Serafim, / e te enriqueceu com o dom de curas e milagres. / Por isso, nós cantamos a ti: // Rejubila, ó nosso venerável padre Serafim!"
 profeta_elias:
   fonte: 2
   titulo: ao Santo e Glorioso Profeta Elias
   tom: 2
-  versos:
-  - - Ó renomado Elias,
-    - profeta e vidente das grandes obras de Deus,
-    - 'que pela tua palavra detiveste mesmo as chuvas:'
-  - - roga por nós ao único Amigo dos homens.
+  versos: "Ó renomado Elias, / profeta e vidente das grandes obras de Deus, / que pela tua palavra detiveste mesmo as chuvas: // roga por nós ao único Amigo dos homens."
 panteleimon:
   fonte: 2
   titulo: ao Santo e Grande Mártir Curador Panteleimon
   tom: 5
-  versos:
-  - - Como imitador do Misericordioso,
-    - d'Ele recebeste a graça da cura,
-    - ó portador da paixão e mártir de Cristo nosso Deus,
-    - cura as enfermidades de nossas almas
-    - pelas tuas orações,
-    - 'e livra das ciladas do inimigo aqueles que clamam com fé:'
-  - - Salva-nos, ó Senhor.
+  versos: "Como imitador do Misericordioso, / d'Ele recebeste a graça da cura, / ó portador da paixão e mártir de Cristo nosso Deus, / cura as enfermidades de nossas almas / pelas tuas orações, / e livra das ciladas do inimigo aqueles que clamam com fé: // Salva-nos, ó Senhor."
 isaac_dalmacio_fausto:
   fonte: 2
   titulo: aos Santos Isaac, Dálmacio e Fausto
   tom: 2
-  versos:
-  - - Com hinos louvemos a Isaac, Dálmacio e Fausto,
-    - que, como faróis, resplandeceram no jejum
-    - e afastaram com a fé as heresias;
-  - - pois são santos de Deus que intercedem por nós.
+  versos: Com hinos louvemos a Isaac, Dálmacio e Fausto, / que, como faróis, resplandeceram no jejum / e afastaram com a fé as heresias; // pois são santos de Deus que intercedem por nós.
 apresentacao_mae_de_deus:
   fonte: 2
   titulo: da Apresentação da Mãe de Deus ao Templo de Jerusalém
   tom: 4
-  versos:
-  - - O templo puríssimo do Salvador,
-    - Sua preciosa câmara nupcial,
-    - Tesouro sagrado da glória de Deus.
-    - É hoje conduzida a casa do Senhor,
-    - transportando nela a graça do Espírito Divino.
-    - 'E diante dela os anjos de Deus clamam:'
-  - - é este o tabernáculo celeste!
+  versos: "O templo puríssimo do Salvador, / Sua preciosa câmara nupcial, / Tesouro sagrado da glória de Deus. / É hoje conduzida a casa do Senhor, / transportando nela a graça do Espírito Divino. / E diante dela os anjos de Deus clamam: // é este o tabernáculo celeste!"
 transfiguracao:
   fonte: 2
   titulo: da Transfiguração do Senhor
   tom: 7
-  versos:
-  - - Tu foste transfigurado sobre o monte
-    - e os Teus discípulos contemplaram a Tua glória,
-    - tanto quanto lhes era possível suportá-la,
-    - ó Cristo Deus;
-    - a fim de compreenderem, quando Te vissem crucificado,
-    - que aceitaste livremente a Tua Paixão
-    - e anunciassem ao mundo
-    - que Tu és verdadeiramente o Esplendor do Pai.
+  versos: Tu foste transfigurado sobre o monte / e os Teus discípulos contemplaram a Tua glória, / tanto quanto lhes era possível suportá-la, / ó Cristo Deus; / a fim de compreenderem, quando Te vissem crucificado, / que aceitaste livremente a Tua Paixão / e anunciassem ao mundo / que Tu és verdadeiramente o Esplendor do Pai.
 lourenco:
   fonte: 2
   titulo: ao Santo Mártir e Arquidiácono Lourenço
   tom: 2
-  versos:
-  - - Incendiando o teu coração com o fogo divino,
-    - reduziste totalmente a cinzas o fogo das paixões,
-    - ó mártir portador de Deus, Lourenço,
-    - tu que és a fortaleza dos atletas;
-    - 'em meio aos teus sofrimentos, clamaste com fé:'
-  - - '"Nada poderá separar-me do amor de Cristo".'
+  versos: 'Incendiando o teu coração com o fogo divino, / reduziste totalmente a cinzas o fogo das paixões, / ó mártir portador de Deus, Lourenço, / tu que és a fortaleza dos atletas; / em meio aos teus sofrimentos, clamaste com fé: // "Nada poderá separar-me do amor de Cristo".'
 pentecostes:
   fonte: 2
   titulo: do Domingo de Pentecostes
   tom: 8
-  versos:
-  - - Quando, outrora, Ele desceu à terra, o Altíssimo confundiu as línguas e dispersou os povos. Agora
-      que distribui as línguas de fogo, Ele chama todos os homens à unidade. Glorifiquemos, a uma só voz,
-      o Espírito Santo.
+  versos: Quando, outrora, Ele desceu à terra, o Altíssimo confundiu as línguas e dispersou os povos. Agora que distribui as línguas de fogo, Ele chama todos os homens à unidade. Glorifiquemos, a uma só voz, o Espírito Santo.
 dormicao:
   fonte: 2
   titulo: da Dormição da Santíssima Mãe de Deus
   tom: 2
-  versos:
-  - - Nem o túmulo nem a morte tiveram poder sobre a Mãe de Deus,
-    - incansável nas orações,
-    - inquebrantável esperança em suas intercessões.
-    - Pois sendo a Mãe da Vida  foi transferida para vida
-  - - por Aquele que habitou em seu ventre virginal.
+  versos: Nem o túmulo nem a morte tiveram poder sobre a Mãe de Deus, / incansável nas orações, / inquebrantável esperança em suas intercessões. / Pois sendo a Mãe da Vida  foi transferida para vida // por Aquele que habitou em seu ventre virginal.
 domingo_de_ramos:
   fonte: 2
   titulo: do Domingo de Ramos
   tom: 6
-  versos:
-  - - 'No trono, no céu; na terra, levado por um jumento, ó Cristo Deus, recebe o louvor dos anjos e os
-      hinos das crianças que Te exclamam: "Bendito és Tu que vens restabelecer Adão".'
+  versos: 'No trono, no céu; na terra, levado por um jumento, ó Cristo Deus, recebe o louvor dos anjos e os hinos das crianças que Te exclamam: "Bendito és Tu que vens restabelecer Adão".'
 ascensao:
   fonte: 2
   titulo: da Ascensão do Senhor
   tom: 6
-  versos:
-  - - 'Tendo cumprido o plano providencial a nosso respeito e tendo unido a criatura terrestre aos habitantes
-      dos Céus, Tu foste elevado em Glória, ó Cristo nosso Deus, não Te afastando, mas permanecendo com
-      aqueles que Te amam e a quem Tu mesmo disseste: "Eu estou convosco e ninguém pode algo contra vós".'
+  versos: 'Tendo cumprido o plano providencial a nosso respeito e tendo unido a criatura terrestre aos habitantes dos Céus, Tu foste elevado em Glória, ó Cristo nosso Deus, não Te afastando, mas permanecendo com aqueles que Te amam e a quem Tu mesmo disseste: "Eu estou convosco e ninguém pode algo contra vós".'
 encontro_do_senhor:
   fonte: 2
   titulo: do Encontro do Senhor
   tom: 1
-  versos:
-  - - Com Teu nascimento, santificaste o ventre virginal e abençoaste, como Deus, os braços de Simeão,
-      ó Cristo Deus. Salvou-nos, concedendo a paz às cidades e fortalecendo o povo que Tu amaste, ó único
-      Amigo do homem.
+  versos: Com Teu nascimento, santificaste o ventre virginal e abençoaste, como Deus, os braços de Simeão, ó Cristo Deus. Salvou-nos, concedendo a paz às cidades e fortalecendo o povo que Tu amaste, ó único Amigo do homem.
 anunciacao:
   fonte: 2
   titulo: da Anunciação da Santíssima Mãe de Deus
   tom: 8
-  versos:
-  - - 'A Ti, Protetora Invencível, nós Teus servos, dedicamos uma festa de vitória e ação de graças por
-      termos sido resgatados dos nossos sofrimentos, ó Mãe de Deus. Mas como Teu poder é invencível livra-nos
-      de todos os perigos para que possamos clamar a Ti: Rejubila, Esposa Inesposada.'
+  versos: "A Ti, Protetora Invencível, nós Teus servos, dedicamos uma festa de vitória e ação de graças por termos sido resgatados dos nossos sofrimentos, ó Mãe de Deus. Mas como Teu poder é invencível livra-nos de todos os perigos para que possamos clamar a Ti: Rejubila, Esposa Inesposada."
 natividade:
   fonte: 2
   titulo: da Natividade de Nosso Senhor Deus e Salvador Jesus Cristo
   tom: 3
-  versos:
-  - - Hoje a virgem dá à luz Aquele que é transcendente em essência e a terra é uma gruta ao Inacessível.
-      Os anjos e os pastores glorificam-No e os Magos com a estrela avançam. Tu nasceste para nós, ó Menino,
-      Deus Pré Eterno.
+  versos: Hoje a virgem dá à luz Aquele que é transcendente em essência e a terra é uma gruta ao Inacessível. Os anjos e os pastores glorificam-No e os Magos com a estrela avançam. Tu nasceste para nós, ó Menino, Deus Pré Eterno.
 teofania:
   fonte: 2
   titulo: da Teofania de Nosso Senhor Deus e Salvador Jesus Cristo
   tom: 4
-  versos:
-  - - 'Manifestou-se hoje a todo o universo, Ó Senhor, e a Tua Luz mostrou-se a nós que reconhecendo-Te
-      cantamos: Tu vieste e Te manifestaste, ó Luz Inacessível.'
+  versos: "Manifestou-se hoje a todo o universo, Ó Senhor, e a Tua Luz mostrou-se a nós que reconhecendo-Te cantamos: Tu vieste e Te manifestaste, ó Luz Inacessível."
 natividade_mae_de_deus:
   fonte: 2
   titulo: da Natividade da Santíssima Mãe de Deus
   tom: 4
-  versos:
-  - - 'Com o Teu santo nascimento, ó Puríssima, Joaquim e Ana foram libertos da esterilidade, e Adão e
-      Eva da corrupção da morte. Nós, o Teu povo liberto da culpa do pecado, celebramos cantando a Ti:
-      Aquela que era estéril deu à luz a Mãe de Deus, que nutre a nossa vida.'
+  versos: "Com o Teu santo nascimento, ó Puríssima, Joaquim e Ana foram libertos da esterilidade, e Adão e Eva da corrupção da morte. Nós, o Teu povo liberto da culpa do pecado, celebramos cantando a Ti: Aquela que era estéril deu à luz a Mãe de Deus, que nutre a nossa vida."
 elevacao_da_cruz:
   fonte: 2
   titulo: da Elevação da Preciosa e Vivificante Cruz do Senhor
   tom: 4
-  versos:
-  - - Tu que foste voluntariamente elevado sobre a Cruz,
-    - concede a Tua misericórdia à nova comunidade que traz o Teu nome, ó Cristo Deus;
-    - alegra com o Teu poder os cristãos ortodoxos,
-    - dando-lhes a vitória sobre os adversários;
-  - - que eles tenham por auxílio a Tua arma de paz, o troféu invencível.
+  versos: Tu que foste voluntariamente elevado sobre a Cruz, / concede a Tua misericórdia à nova comunidade que traz o Teu nome, ó Cristo Deus; / alegra com o Teu poder os cristãos ortodoxos, / dando-lhes a vitória sobre os adversários; // que eles tenham por auxílio a Tua arma de paz, o troféu invencível.
 miron_cizico:
   fonte: 2
   titulo: ao Santo Mártir Míron de Cízico
   tom: 4
-  versos:
-  - - Tendo amado a Cristo desde a infância
-    - e guardado os Seus mandamentos divinos, ó todo-glorioso,
-    - apressaste-te totalmente a Ele,
-    - ó honorabilíssimo Míron,
-    - e rezas fervorosamente com os anjos.
-  - - Roga pelo perdão dos pecados de todos os que honram a tua memória.
+  versos: Tendo amado a Cristo desde a infância / e guardado os Seus mandamentos divinos, ó todo-glorioso, / apressaste-te totalmente a Ele, / ó honorabilíssimo Míron, / e rezas fervorosamente com os anjos. // Roga pelo perdão dos pecados de todos os que honram a tua memória.
 eutiquio:
   fonte: 2
   titulo: ao Santo Hieromártir Eutíquio
   tom: 3
-  versos:
-  - - Compartilhando o trono dos apóstolos
-    - e sendo o ornamento dos santos hierarcas, ó Eutíquio,
-    - foste glorificado no martírio;
-    - brilhaste como o sol, iluminando a todos,
-    - e dissipaste a profunda noite da impiedade.
-    - Por isso, nós te honramos
-  - - como um verdadeiramente divino iniciado nos mistérios de Cristo.
+  versos: Compartilhando o trono dos apóstolos / e sendo o ornamento dos santos hierarcas, ó Eutíquio, / foste glorificado no martírio; / brilhaste como o sol, iluminando a todos, / e dissipaste a profunda noite da impiedade. / Por isso, nós te honramos // como um verdadeiramente divino iniciado nos mistérios de Cristo.
 cinto_mae_de_deus:
   fonte: 2
   titulo: da Deposição do Precioso Cinto da Santíssima Mãe de Deus
   tom: 4
-  versos:
-  - - Hoje a tua santa Igreja celebra a deposição do teu precioso cinto,
-    - ó toda-louvada Mãe do nosso Deus,
-    - 'e nós te clamamos fervorosamente:'
-    - Alegra-te, ó Virgem,
-  - - glória de todos os cristãos!
+  versos: "Hoje a tua santa Igreja celebra a deposição do teu precioso cinto, / ó toda-louvada Mãe do nosso Deus, / e nós te clamamos fervorosamente: / Alegra-te, ó Virgem, // glória de todos os cristãos!"
 caritao:
   fonte: 2
   titulo: a São Caritão, o Confessor
   tom: 2
-  versos:
-  - - Deleitando-te na abstinência e refreando os desejos de tua carne,
-    - ó divinamente sábio, foste visto crescer na fé,
-    - e floresceste como a árvore da vida no meio do paraíso,
-  - - ó bem-aventurado e santo Caritão.
+  versos: Deleitando-te na abstinência e refreando os desejos de tua carne, / ó divinamente sábio, foste visto crescer na fé, / e floresceste como a árvore da vida no meio do paraíso, // ó bem-aventurado e santo Caritão.
 hierarcas_moscou:
   fonte: 2
   titulo: aos Santos Hierarcas de Moscou
   tom: 3
-  versos:
-  - - Piamente vivestes entre os santos hierarcas
-    - e conduzistes o povo ao conhecimento divino.
-    - E, sendo agradáveis a Deus,
-    - fostes por Ele glorificados
-    - com a incorrupção e com milagres,
-  - - como discípulos da Sua infinita graça.
+  versos: Piamente vivestes entre os santos hierarcas / e conduzistes o povo ao conhecimento divino. / E, sendo agradáveis a Deus, / fostes por Ele glorificados / com a incorrupção e com milagres, // como discípulos da Sua infinita graça.
 padres_setimo_concilio:
   fonte: 2
   titulo: aos Santos Padres do Sétimo Concílio Ecumênico
   tom: 6
-  versos:
-  - - '***O Filho que resplandeceu inefavelmente do Pai,'
-    - nasceu de uma mulher, duplo em Sua natureza.
-    - Conhecendo-O, não negamos a imagem de Sua forma;
-    - mas, representando-a piamente, nós a veneramos com fé.
-    - E por esta causa a Igreja, guardando a verdadeira fé,
-  - - beija o ícone da encarnação de Cristo.
+  versos: "***O Filho que resplandeceu inefavelmente do Pai, / nasceu de uma mulher, duplo em Sua natureza. / Conhecendo-O, não negamos a imagem de Sua forma; / mas, representando-a piamente, nós a veneramos com fé. / E por esta causa a Igreja, guardando a verdadeira fé, // beija o ícone da encarnação de Cristo."
 demetrio:
   fonte: 2
   titulo: ao Santo Grande Mártir Demétrio
   tom: 2
-  versos:
-  - - Aquele que te deu força invencível, ó Demétrio,
-    - tingiu a Igreja com as cores do teu sangue
-    - e preservou a tua cidade ilesa,
-  - - pois tu foste um forte alicerce.
+  versos: Aquele que te deu força invencível, ó Demétrio, / tingiu a Igreja com as cores do teu sangue / e preservou a tua cidade ilesa, // pois tu foste um forte alicerce.
 terremoto:
   fonte: 2
   titulo: da Comemoração do Grande Terremoto
   tom: 6
-  versos:
-  - - Livra-nos do terrível tremor da terra, ó Senhor,
-    - e das pragas insuportáveis por causa dos nossos pecados.
-    - Tem piedade do povo ortodoxo
-    - que adquiriste com o Teu sangue, ó Senhor e Mestre,
-    - e não entregues esta cidade à destruição pelo terrível terremoto;
-    - pois não conhecemos outro Deus senão a Ti,
-    - 'e aos que Te entoam hinos exclamaste:'
-  - - Eu estou convosco, e ninguém será contra vós!
+  versos: "Livra-nos do terrível tremor da terra, ó Senhor, / e das pragas insuportáveis por causa dos nossos pecados. / Tem piedade do povo ortodoxo / que adquiriste com o Teu sangue, ó Senhor e Mestre, / e não entregues esta cidade à destruição pelo terrível terremoto; / pois não conhecemos outro Deus senão a Ti, / e aos que Te entoam hinos exclamaste: // Eu estou convosco, e ninguém será contra vós!"
 alexandre_nevsky:
   fonte: 2
   titulo: ao Santo e Justo Príncipe Alexandre Nevsky
   tom: 4
-  versos:
-    - - Assim como os teus parentes Bóris e Gleb a ti se manifestaram,
-      - trazendo-te auxílio celestial
-      - quando combateste contra Velgar, o sueco, e os seus guerreiros,
-      - assim, também agora, ó bem-aventurado Alexandre, vem em socorro do teu
-        povo,
-    - - e luta contra aqueles que se levantam contra nós.
+  versos: Assim como os teus parentes Bóris e Gleb a ti se manifestaram, / trazendo-te auxílio celestial / quando combateste contra Velgar, o sueco, e os seus guerreiros, / assim, também agora, ó bem-aventurado Alexandre, vem em socorro do teu povo, // e luta contra aqueles que se levantam contra nós.
