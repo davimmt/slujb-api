@@ -254,15 +254,13 @@
       history.replaceState({}, "", url);
     }
 
-    // corrido: texto contínuo justificado (cada bloco vira um parágrafo, linhas unidas por espaço).
+    // corrido: o texto da API como vem, com as barras / e // visíveis, justificado.
     // Sem corrido: uma linha por verso, como no livro.
     function versosHtml(versos, q, corrido) {
+      if (corrido) return `<p>${highlight(versos, q)}</p>`;
       return versos
         .split(" // ")
-        .map((bloco) => {
-          const linhas = bloco.split(" / ").map((linha) => highlight(linha, q));
-          return `<p>${linhas.join(corrido ? " " : "<br>")}</p>`;
-        })
+        .map((bloco) => `<p>${bloco.split(" / ").map((linha) => highlight(linha, q)).join("<br>")}</p>`)
         .join("");
     }
 
