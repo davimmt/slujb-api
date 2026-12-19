@@ -1,0 +1,9 @@
+# Menaion, 12-07 (juliano): Santo Ambrósio, Arcebispo de Milão. Tropário e kondákion copiados do acervo antigo (id ambrosio_milao).
+chave: "12-07"
+titulo: ao Santo Ambrósio, Arcebispo de Milão
+liturgia:
+  tropario:
+    - { tom: 4, titulo: "ao Santo Ambrósio, Arcebispo de Milão", texto: "A verdade das coisas te revelou ao Seu rebanho / como regra de fé, ícone de mansidão e mestre de temperança; / por isso alcançaste as alturas pela humildade / e as riquezas pela pobreza. / Ó Pai e Hierarca Ambrósio, / intercede junto a Cristo Deus // para que as nossas almas sejam salvas." }
+  kondakio:
+    - { tom: 3, titulo: "ao Santo Ambrósio, Arcebispo de Milão", texto: "Brilhando com os dogmas divinos, / obscureceste o engano de Ário, / ó Ambrósio, pastor e mestre dos mistérios. / Operaste maravilhas pelo poder do Espírito, / e manifestamente curaste diversas paixões, ó venerável Pai. / Intercede junto a Cristo Deus // para que as nossas almas sejam salvas." }
+    - { ref: "menaion/comuns/mae_de_deus" }
